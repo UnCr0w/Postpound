@@ -5,10 +5,9 @@
     android:layout_height="match_parent"
     tools:context=".HomeFragment">
 
-    <TextView
-        android:id="@+id/textView"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvReels"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="This is home" />
+        android:layout_height="match_parent" />
 
 </FrameLayout>
