@@ -5,6 +5,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.viewpager2.widget.ViewPager2
 import androidx.fragment.app.Fragment
 import com.nomoreproblem.postpound.databinding.ActivityMainBinding
 
@@ -14,6 +15,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         fragments.add(HomeFragment());
@@ -21,5 +23,23 @@ class MainActivity : AppCompatActivity() {
         fragments.add(ProfileFragment());
 
         binding.viewPager.adapter = ViewPagerAdapter(this, fragments);
+        // 1. Update bottom nav icon when swiping ViewPager2
+        binding.viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) {
+                binding.bottomNavigationView.selectedItemId =
+                    binding.bottomNavigationView.menu.getItem(position).itemId
+            }
+        })
+
+        // 2. Switch ViewPager2 page when tapping a bottom nav item
+        binding.bottomNavigationView.setOnItemSelectedListener {
+            binding.viewPager.currentItem = when (it.itemId) {
+                R.id.itemHome -> 0
+                R.id.itemChat -> 1
+                R.id.itemProfile -> 2
+                else -> 0
+            }
+            true
+        }
     }
 }
