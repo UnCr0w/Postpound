@@ -33,7 +33,8 @@ class HomeFragment : Fragment() {
                 location = "Surabaya",
                 imageUrl = "https://picsum.photos/seed/post1/800/800",
                 caption = "Sonion Rings",
-                likes = 12
+                likes = 12,
+                isLiked = false
             )
         )
         samplePosts.add(
@@ -42,7 +43,8 @@ class HomeFragment : Fragment() {
                 location = "Brimingham",
                 imageUrl = "https://picsum.photos/seed/post2/800/800",
                 caption = "Brah This Lowkey Fire!!!!",
-                likes = 45
+                likes = 45,
+                isLiked = false
             )
         )
         samplePosts.add(
@@ -51,7 +53,8 @@ class HomeFragment : Fragment() {
                 location = "Wesker",
                 imageUrl = "https://picsum.photos/seed/post3/800/800",
                 caption = "Mountain Tops",
-                likes = 89
+                likes = 89,
+                isLiked = false
             )
         )
         samplePosts.add(
@@ -60,7 +63,8 @@ class HomeFragment : Fragment() {
                 location = "Mount Bromo",
                 imageUrl = "https://picsum.photos/seed/post4/800/800",
                 caption = "Best Place On Earth LOLLL",
-                likes = 230
+                likes = 230,
+                isLiked = false
             )
         )
 

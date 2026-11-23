@@ -37,7 +37,14 @@ class FeedPostAdapter(private val posts: ArrayList<FeedPost>) :
             .into(holder.binding.imgReelMedia)
 
         holder.binding.btnLike.setOnClickListener {
-            post.likes += 1
+            post.isLiked = !post.isLiked
+
+            if (post.isLiked) {
+                post.likes += 1
+            } else {
+                post.likes -= 1
+            }
+
             holder.binding.txtLikeCount.text = "${post.likes} likes"
         }
 
