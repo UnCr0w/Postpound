@@ -1,9 +1,14 @@
 package com.nomoreproblem.postpound
 
 import android.content.Intent
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.android.volley.Request
+import com.android.volley.Response
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
 import com.nomoreproblem.postpound.databinding.ItemReelBinding
 import com.squareup.picasso.Picasso
 
@@ -39,13 +44,37 @@ class FeedPostAdapter(private val posts: ArrayList<FeedPost>) :
         holder.binding.btnLike.setOnClickListener {
             post.isLiked = !post.isLiked
 
+            val isLikedValue: String
             if (post.isLiked) {
                 post.likes += 1
+                isLikedValue = "1"
             } else {
                 post.likes -= 1
+                isLikedValue = "0"
             }
 
             holder.binding.txtLikeCount.text = "${post.likes} likes"
+
+            val q = Volley.newRequestQueue(holder.itemView.context)
+            val url = "http://10.0.2.2:8081/postpound/set_likes.php"
+
+            val stringRequest = object : StringRequest(
+                Request.Method.POST,
+                url,
+                Response.Listener {
+                    Log.d("cekparams", it)
+                },
+                Response.ErrorListener {
+                    Log.d("cekparams", it.message.toString())
+                }
+            ) {
+                override fun getParams() = hashMapOf(
+                    "id" to posts[holder.adapterPosition].id.toString(),
+                    "isLiked" to isLikedValue
+                )
+            }
+
+            q.add(stringRequest)
         }
 
         holder.binding.btnShare.setOnClickListener {

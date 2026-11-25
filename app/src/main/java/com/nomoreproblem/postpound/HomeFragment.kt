@@ -1,16 +1,25 @@
 package com.nomoreproblem.postpound
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.android.volley.Request
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import com.nomoreproblem.postpound.databinding.FragmentHomeBinding
+import org.json.JSONObject
 
 class HomeFragment : Fragment() {
 
     private lateinit var binding: FragmentHomeBinding
+    private lateinit var feedAdapter: FeedPostAdapter
     private val samplePosts = ArrayList<FeedPost>()
 
     override fun onCreateView(
@@ -25,51 +34,48 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val samplePosts = ArrayList<FeedPost>()
-
-        samplePosts.add(
-            FeedPost(
-                username = "finn_dev",
-                location = "Surabaya",
-                imageUrl = "https://picsum.photos/seed/post1/800/800",
-                caption = "Sonion Rings",
-                likes = 12,
-                isLiked = false
-            )
-        )
-        samplePosts.add(
-            FeedPost(
-                username = "ubaya_coder",
-                location = "Brimingham",
-                imageUrl = "https://picsum.photos/seed/post2/800/800",
-                caption = "Brah This Lowkey Fire!!!!",
-                likes = 45,
-                isLiked = false
-            )
-        )
-        samplePosts.add(
-            FeedPost(
-                username = "coffee_hunter",
-                location = "Wesker",
-                imageUrl = "https://picsum.photos/seed/post3/800/800",
-                caption = "Mountain Tops",
-                likes = 89,
-                isLiked = false
-            )
-        )
-        samplePosts.add(
-            FeedPost(
-                username = "travel_eastjava",
-                location = "Mount Bromo",
-                imageUrl = "https://picsum.photos/seed/post4/800/800",
-                caption = "Best Place On Earth LOLLL",
-                likes = 230,
-                isLiked = false
-            )
-        )
-
+        feedAdapter = FeedPostAdapter(samplePosts)
         binding.rvReels.layoutManager = LinearLayoutManager(activity)
         binding.rvReels.setHasFixedSize(true)
-        binding.rvReels.adapter = FeedPostAdapter(samplePosts)
+        binding.rvReels.adapter = feedAdapter
+
+        fetchPosts()
+    }
+
+    private fun fetchPosts() {
+        // Remember to change url based on your url
+        val url = "http://10.0.2.2:8081/postpound/get_post.php"
+        val queue = Volley.newRequestQueue(requireContext())
+
+        val stringRequest = StringRequest(
+            Request.Method.GET,
+            url,
+            { response ->
+                try {
+                    val jsonObject = JSONObject(response)
+                    if (jsonObject.getString("result") == "SUCCESS") {
+                        val dataArray = jsonObject.getJSONArray("data").toString()
+                        val gson = Gson()
+                        val listType = object : TypeToken<ArrayList<FeedPost>>() {}.type
+                        val fetchedPosts: ArrayList<FeedPost> = gson.fromJson(dataArray, listType)
+
+                        samplePosts.clear()
+                        samplePosts.addAll(fetchedPosts)
+                        feedAdapter.notifyDataSetChanged()
+                    } else {
+                        val msg = jsonObject.optString("message", "No posts found")
+                        Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+                    }
+                } catch (e: Exception) {
+                    Log.e("POSTPOUND_JSON", "Parse error: ${e.message}")
+                }
+            },
+            { error ->
+                Log.e("POSTPOUND_VOLLEY", "Volley error: ${error.message}")
+                Toast.makeText(requireContext(), "Failed to connect to server", Toast.LENGTH_SHORT).show()
+            }
+        )
+
+        queue.add(stringRequest)
     }
 }
