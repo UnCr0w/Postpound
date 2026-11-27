@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 25, 2026 at 08:56 AM
+-- Generation Time: Nov 27, 2026 at 02:58 AM
 -- Server version: 10.4.32-MariaDB-log
 -- PHP Version: 8.2.12
 
@@ -48,17 +48,6 @@ CREATE TABLE `conversations` (
   `user1_id` int(11) NOT NULL,
   `user2_id` int(11) NOT NULL,
   `created_at` datetime DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `follows`
---
-
-CREATE TABLE `follows` (
-  `user1_id` int(11) NOT NULL,
-  `user2_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -139,6 +128,88 @@ CREATE TABLE `user_comment_like` (
   `comment_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Triggers `user_comment_like`
+--
+DELIMITER $$
+CREATE TRIGGER `trAfterCommentLikeDelete` AFTER DELETE ON `user_comment_like` FOR EACH ROW BEGIN
+DECLARE likes INT DEFAULT 0;
+
+    SELECT COUNT(ucl.user_id)
+    INTO likes
+    FROM user_comment_like ucl
+    WHERE ucl.comment_id = OLD.comment_id;
+
+    UPDATE user_post_comment
+    SET user_post_comment.likes = likes
+    WHERE user_post_comment.comment_id = OLD.comment_id;
+END
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `trAfterCommentLikeInsert` AFTER INSERT ON `user_comment_like` FOR EACH ROW BEGIN
+    DECLARE likes INT DEFAULT 0;
+
+    SELECT COUNT(ucl.user_id)
+    INTO likes
+    FROM user_comment_like ucl
+    WHERE ucl.comment_id = NEW.comment_id;
+
+    UPDATE user_post_comment
+    SET user_post_comment.likes = likes
+    WHERE user_post_comment.comment_id = NEW.comment_id;
+END
+$$
+DELIMITER ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `user_follow`
+--
+
+CREATE TABLE `user_follow` (
+  `user_follow_id` int(11) NOT NULL,
+  `follower_id` int(11) DEFAULT 0,
+  `followee_id` int(11) DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Triggers `user_follow`
+--
+DELIMITER $$
+CREATE TRIGGER `trAfterUserFollowDelete` AFTER DELETE ON `user_follow` FOR EACH ROW BEGIN
+DECLARE likes INT DEFAULT 0;
+
+    DECLARE followers INT DEFAULT 0;
+
+    SELECT COUNT(uf.follower_id)
+    INTO followers
+    FROM user_follow uf
+    WHERE uf.followee_id = OLD.followee_id;
+
+    UPDATE users
+    SET users.followers = followers
+    WHERE users.user_id = OLD.followee_id;
+END
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `trAfterUserFollowInsert` AFTER INSERT ON `user_follow` FOR EACH ROW BEGIN
+    DECLARE followers INT DEFAULT 0;
+
+    SELECT COUNT(uf.follower_id)
+    INTO followers
+    FROM user_follow uf
+    WHERE uf.followee_id = NEW.followee_id;
+
+    UPDATE users
+    SET users.followers = followers
+    WHERE users.user_id = NEW.followee_id;
+END
+$$
+DELIMITER ;
+
 -- --------------------------------------------------------
 
 --
@@ -161,6 +232,7 @@ CREATE TABLE `user_post_comment` (
   `user_id` int(11) NOT NULL,
   `post_id` int(11) NOT NULL,
   `content` text NOT NULL,
+  `likes` int(11) NOT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -175,6 +247,40 @@ CREATE TABLE `user_post_like` (
   `user_id` int(11) NOT NULL,
   `post_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Triggers `user_post_like`
+--
+DELIMITER $$
+CREATE TRIGGER `trAfterPostLikeDelete` AFTER DELETE ON `user_post_like` FOR EACH ROW BEGIN
+    DECLARE likes INT DEFAULT 0;
+
+    SELECT COUNT(upl.user_id)
+    INTO likes
+    FROM user_post_like upl
+    WHERE upl.post_id = OLD.post_id;
+
+    UPDATE posts
+    SET posts.likes = likes
+    WHERE posts.post_id = OLD.post_id;
+END
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `trAfterPostLikeInsert` AFTER INSERT ON `user_post_like` FOR EACH ROW BEGIN
+    DECLARE likes INT DEFAULT 0;
+
+    SELECT COUNT(upl.user_id)
+    INTO likes
+    FROM user_post_like upl
+    WHERE upl.post_id = NEW.post_id;
+
+    UPDATE posts
+    SET posts.likes = likes
+    WHERE posts.post_id = NEW.post_id;
+END
+$$
+DELIMITER ;
 
 --
 -- Indexes for dumped tables
@@ -194,13 +300,6 @@ ALTER TABLE `chats`
 ALTER TABLE `conversations`
   ADD PRIMARY KEY (`conversation_id`),
   ADD KEY `user1_id` (`user1_id`),
-  ADD KEY `user2_id` (`user2_id`);
-
---
--- Indexes for table `follows`
---
-ALTER TABLE `follows`
-  ADD PRIMARY KEY (`user1_id`,`user2_id`),
   ADD KEY `user2_id` (`user2_id`);
 
 --
@@ -243,6 +342,14 @@ ALTER TABLE `users`
 ALTER TABLE `user_comment_like`
   ADD PRIMARY KEY (`user_id`,`comment_id`),
   ADD KEY `comment_id` (`comment_id`);
+
+--
+-- Indexes for table `user_follow`
+--
+ALTER TABLE `user_follow`
+  ADD PRIMARY KEY (`user_follow_id`),
+  ADD KEY `follower` (`follower_id`),
+  ADD KEY `followee` (`followee_id`);
 
 --
 -- Indexes for table `user_post`
@@ -301,6 +408,12 @@ ALTER TABLE `users`
   MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `user_follow`
+--
+ALTER TABLE `user_follow`
+  MODIFY `user_follow_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `user_post_comment`
 --
 ALTER TABLE `user_post_comment`
@@ -325,13 +438,6 @@ ALTER TABLE `conversations`
   ADD CONSTRAINT `conversations_ibfk_2` FOREIGN KEY (`user2_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `follows`
---
-ALTER TABLE `follows`
-  ADD CONSTRAINT `follows_ibfk_1` FOREIGN KEY (`user1_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `follows_ibfk_2` FOREIGN KEY (`user2_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
---
 -- Constraints for table `images`
 --
 ALTER TABLE `images`
@@ -350,6 +456,13 @@ ALTER TABLE `post_hashtag`
 ALTER TABLE `user_comment_like`
   ADD CONSTRAINT `user_comment_like_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `user_comment_like_ibfk_2` FOREIGN KEY (`comment_id`) REFERENCES `user_post_comment` (`comment_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `user_follow`
+--
+ALTER TABLE `user_follow`
+  ADD CONSTRAINT `user_follow_ibfk_1` FOREIGN KEY (`follower_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `user_follow_ibfk_2` FOREIGN KEY (`followee_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `user_post`
