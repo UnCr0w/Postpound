@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 27, 2026 at 03:03 AM
+-- Generation Time: Nov 29, 2026 at 05:01 PM
 -- Server version: 10.4.32-MariaDB-log
 -- PHP Version: 8.2.12
 
@@ -29,8 +29,8 @@ SET time_zone = "+00:00";
 
 CREATE TABLE `chats` (
   `chat_id` int(11) NOT NULL,
-  `conversation_id` int(11) NOT NULL,
   `sender_id` int(11) NOT NULL,
+  `receiver_id` int(11) NOT NULL,
   `message` text NOT NULL,
   `sent_at` datetime DEFAULT current_timestamp(),
   `edited_at` datetime DEFAULT NULL,
@@ -41,44 +41,20 @@ CREATE TABLE `chats` (
 -- Dumping data for table `chats`
 --
 
-INSERT INTO `chats` (`chat_id`, `conversation_id`, `sender_id`, `message`, `sent_at`, `edited_at`, `read_at`) VALUES
-(1, 1, 1, 'Hey Jane! How are you?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
-(2, 1, 2, 'Hey John! I am doing great. How about you?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
-(3, 1, 1, 'Doing well! Love your latest post.', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
-(4, 1, 2, 'Thank you so much! 😊', '2026-11-27 09:00:07', NULL, NULL),
-(5, 2, 1, 'Hey Alex, are you working on a new project?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
-(6, 2, 3, 'Yes! Building something exciting.', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
-(7, 2, 1, 'That sounds awesome!', '2026-11-27 09:00:07', NULL, NULL),
-(8, 3, 2, 'Hi Sarah! How was your trip?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
-(9, 3, 4, 'It was amazing! I have so many photos.', '2026-11-27 09:00:07', NULL, NULL),
-(10, 4, 3, 'Hey Mike! Ready for the weekend?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
-(11, 4, 5, 'Absolutely! Planning a mountain trip.', '2026-11-27 09:00:07', NULL, NULL),
-(12, 5, 6, 'Hey David! How is your fitness journey?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
-(13, 5, 7, 'Going great! Staying consistent 💪', '2026-11-27 09:00:07', NULL, NULL);
-
--- --------------------------------------------------------
-
---
--- Table structure for table `conversations`
---
-
-CREATE TABLE `conversations` (
-  `conversation_id` int(11) NOT NULL,
-  `user1_id` int(11) NOT NULL,
-  `user2_id` int(11) NOT NULL,
-  `created_at` datetime DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `conversations`
---
-
-INSERT INTO `conversations` (`conversation_id`, `user1_id`, `user2_id`, `created_at`) VALUES
-(1, 1, 2, '2026-11-27 09:00:07'),
-(2, 1, 3, '2026-11-27 09:00:07'),
-(3, 2, 4, '2026-11-27 09:00:07'),
-(4, 3, 5, '2026-11-27 09:00:07'),
-(5, 6, 7, '2026-11-27 09:00:07');
+INSERT INTO `chats` (`chat_id`, `sender_id`, `receiver_id`, `message`, `sent_at`, `edited_at`, `read_at`) VALUES
+(1, 1, 2, 'Hey Jane! How are you?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
+(2, 2, 1, 'Hey John! I am doing great. How about you?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
+(3, 1, 2, 'Doing well! Love your latest post.', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
+(4, 2, 1, 'Thank you so much! 😊', '2026-11-27 09:00:07', NULL, NULL),
+(5, 1, 3, 'Hey Alex, are you working on a new project?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
+(6, 3, 1, 'Yes! Building something exciting.', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
+(7, 1, 3, 'That sounds awesome!', '2026-11-27 09:00:07', NULL, NULL),
+(8, 2, 4, 'Hi Sarah! How was your trip?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
+(9, 4, 2, 'It was amazing! I have so many photos.', '2026-11-27 09:00:07', NULL, NULL),
+(10, 3, 5, 'Hey Mike! Ready for the weekend?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
+(11, 5, 3, 'Absolutely! Planning a mountain trip.', '2026-11-27 09:00:07', NULL, NULL),
+(12, 6, 7, 'Hey David! How is your fitness journey?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
+(13, 7, 6, 'Going great! Staying consistent 💪', '2026-11-27 09:00:07', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -238,16 +214,16 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`user_id`, `username`, `email`, `password_hash`, `bio`, `followers`, `profile_picture`, `created_at`, `updated_at`) VALUES
-(1, 'john_doe', 'john@example.com', '$2y$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ012', 'Photographer and traveler 📸', 6, 'https://i.pravatar.cc/300?img=11', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
-(2, 'jane_smith', 'jane@example.com', '$2y$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ012', 'Coffee lover ☕', 4, 'https://i.pravatar.cc/300?img=12', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
-(3, 'alex_dev', 'alex@example.com', '$2y$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ012', 'Full-stack developer 💻', 4, 'https://i.pravatar.cc/300?img=13', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
-(4, 'sarah_lee', 'sarah@example.com', '$2y$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ012', 'Exploring the world 🌎', 2, 'https://i.pravatar.cc/300?img=14', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
-(5, 'mike_travel', 'mike@example.com', '$2y$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ012', 'Adventure seeker 🏔️', 3, 'https://i.pravatar.cc/300?img=15', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
-(6, 'emma_art', 'emma@example.com', '$2y$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ012', 'Digital artist 🎨', 2, 'https://i.pravatar.cc/300?img=16', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
-(7, 'david_fit', 'david@example.com', '$2y$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ012', 'Fitness enthusiast 💪', 1, 'https://i.pravatar.cc/300?img=17', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
-(8, 'lisa_food', 'lisa@example.com', '$2y$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ012', 'Food is my love language 🍕', 0, 'https://i.pravatar.cc/300?img=18', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
-(9, 'ryan_music', 'ryan@example.com', '$2y$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ012', 'Music producer 🎵', 0, 'https://i.pravatar.cc/300?img=19', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
-(10, 'olivia_nature', 'olivia@example.com', '$2y$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ012', 'Nature enthusiast 🌿', 0, 'https://i.pravatar.cc/300?img=20', '2026-11-27 09:00:07', '2026-11-27 09:00:07');
+(1, 'john_doe', 'john@example.com', 'c2713b62c903791bdefc5a6a99df04d4330de491bbc7a0ca6a5007337e4a6028', 'Photographer and traveler 📸', 6, 'https://i.pravatar.cc/300?img=11', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
+(2, 'jane_smith', 'jane@example.com', 'b3b4d0e5e7bfbfa63b26f064da9113904613b4ac71bb3ec74d25bcbdc8ae652a', 'Coffee lover ☕', 4, 'https://i.pravatar.cc/300?img=12', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
+(3, 'alex_dev', 'alex@example.com', 'd55deb0fe15b2a2ca808018a499331b6c0d5cc93e3e5f456738f9accb54ecd04', 'Full-stack developer 💻', 4, 'https://i.pravatar.cc/300?img=13', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
+(4, 'sarah_lee', 'sarah@example.com', '3a50cb6405891ad6808f7b102a6c33679ad02c0cb8eb6382235db77f806de4dc', 'Exploring the world 🌎', 2, 'https://i.pravatar.cc/300?img=14', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
+(5, 'mike_travel', 'mike@example.com', '41479461288e815bbd930a0c59e0c29142fc5250e202a031f21e2ad2b3a52c81', 'Adventure seeker 🏔️', 3, 'https://i.pravatar.cc/300?img=15', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
+(6, 'emma_art', 'emma@example.com', '38090d74af3d243091af7fc8b533c3bb9d821637caaff66ce938913f8c5f4d79', 'Digital artist 🎨', 2, 'https://i.pravatar.cc/300?img=16', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
+(7, 'david_fit', 'david@example.com', '90ef5f968bb91c69eef628107466439fe348b7c9f5c2ea0c7a083d90d95200de', 'Fitness enthusiast 💪', 1, 'https://i.pravatar.cc/300?img=17', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
+(8, 'lisa_food', 'lisa@example.com', 'e3c11959f40a72e23fbfed83d864d5d2587e4e2ab9041257fe86ac5daa313dfd', 'Food is my love language 🍕', 0, 'https://i.pravatar.cc/300?img=18', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
+(9, 'ryan_music', 'ryan@example.com', 'b99885d56f818616ccdf5090a2bd843cb4cbd60132bb37bfbe72912ccfd81acb', 'Music producer 🎵', 0, 'https://i.pravatar.cc/300?img=19', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
+(10, 'olivia_nature', 'olivia@example.com', 'fd1ec6bd5ed445c70f66fd76a1ca67b81fade50e55114cdb9da7a77d041e6d6e', 'Nature enthusiast 🌿', 0, 'https://i.pravatar.cc/300?img=20', '2026-11-27 09:00:07', '2026-11-27 09:00:07');
 
 -- --------------------------------------------------------
 
@@ -582,17 +558,8 @@ DELIMITER ;
 -- Indexes for table `chats`
 --
 ALTER TABLE `chats`
-  ADD PRIMARY KEY (`chat_id`),
-  ADD KEY `conversation_id` (`conversation_id`),
-  ADD KEY `sender_id` (`sender_id`);
-
---
--- Indexes for table `conversations`
---
-ALTER TABLE `conversations`
-  ADD PRIMARY KEY (`conversation_id`),
-  ADD KEY `user1_id` (`user1_id`),
-  ADD KEY `user2_id` (`user2_id`);
+  ADD KEY `sender_id` (`sender_id`),
+  ADD KEY `receiver_id` (`receiver_id`);
 
 --
 -- Indexes for table `hashtags`
@@ -670,18 +637,6 @@ ALTER TABLE `user_post_like`
 --
 
 --
--- AUTO_INCREMENT for table `chats`
---
-ALTER TABLE `chats`
-  MODIFY `chat_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
-
---
--- AUTO_INCREMENT for table `conversations`
---
-ALTER TABLE `conversations`
-  MODIFY `conversation_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
-
---
 -- AUTO_INCREMENT for table `images`
 --
 ALTER TABLE `images`
@@ -719,15 +674,8 @@ ALTER TABLE `user_post_comment`
 -- Constraints for table `chats`
 --
 ALTER TABLE `chats`
-  ADD CONSTRAINT `chats_ibfk_1` FOREIGN KEY (`conversation_id`) REFERENCES `conversations` (`conversation_id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `chats_ibfk_2` FOREIGN KEY (`sender_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
-
---
--- Constraints for table `conversations`
---
-ALTER TABLE `conversations`
-  ADD CONSTRAINT `conversations_ibfk_1` FOREIGN KEY (`user1_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `conversations_ibfk_2` FOREIGN KEY (`user2_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `chats_ibfk_1` FOREIGN KEY (`sender_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `chats_ibfk_2` FOREIGN KEY (`receiver_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `images`
