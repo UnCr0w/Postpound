@@ -36,7 +36,7 @@ class FeedPostAdapter(private val posts: ArrayList<FeedPost>) :
         holder.binding.txtCaption.text = "${post.username} ${post.caption}"
 
         Picasso.get()
-            .load(post.imageUrl)
+            .load(post.image_url)
             .fit()
             .centerCrop()
             .into(holder.binding.imgReelMedia)
@@ -56,8 +56,7 @@ class FeedPostAdapter(private val posts: ArrayList<FeedPost>) :
             holder.binding.txtLikeCount.text = "${post.likes} likes"
 
             val q = Volley.newRequestQueue(holder.itemView.context)
-            val url = "http://10.0.2.2:8081/postpound/set_likes.php"
-
+            val url = "http://20.189.120.53/postpound/set_likes.php"
             val stringRequest = object : StringRequest(
                 Request.Method.POST,
                 url,
@@ -69,7 +68,7 @@ class FeedPostAdapter(private val posts: ArrayList<FeedPost>) :
                 }
             ) {
                 override fun getParams() = hashMapOf(
-                    "id" to posts[holder.adapterPosition].id.toString(),
+                    "id" to posts[holder.adapterPosition].post_id.toString(),
                     "isLiked" to isLikedValue
                 )
             }
