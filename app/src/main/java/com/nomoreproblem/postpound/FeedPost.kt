@@ -1,12 +1,11 @@
 package com.nomoreproblem.postpound
 
-class FeedPost(
-    var id: Int,
+data class FeedPost(
+    var post_id: Int,
     var username: String,
     var location: String,
-    var imageUrl: String,
+    var image_url: String,
     var caption: String,
     var likes: Int,
     var isLiked: Boolean
-
 )
