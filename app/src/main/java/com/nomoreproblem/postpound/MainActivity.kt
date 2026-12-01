@@ -18,9 +18,11 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        fragments.add(HomeFragment());
-        fragments.add(ChatFragment());
-        fragments.add(ProfileFragment());
+        fragments.add(HomeFragment())
+        fragments.add(SearchFragment())
+        fragments.add(CreatePostFragment())
+        fragments.add(ChatFragment())
+        fragments.add(ProfileFragment())
 
         binding.viewPager.adapter = ViewPagerAdapter(this, fragments);
         // 1. Update bottom nav icon when swiping ViewPager2
@@ -34,9 +36,11 @@ class MainActivity : AppCompatActivity() {
         // 2. Switch ViewPager2 page when tapping a bottom nav item
         binding.bottomNavigationView.setOnItemSelectedListener {
             binding.viewPager.currentItem = when (it.itemId) {
-                R.id.itemHome -> 0
-                R.id.itemChat -> 1
-                R.id.itemProfile -> 2
+                R.id.nav_posts -> 0
+                R.id.nav_search -> 1
+                R.id.nav_create -> 2
+                R.id.nav_chat -> 3
+                R.id.nav_profile -> 4
                 else -> 0
             }
             true
