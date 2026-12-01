@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_posts"
+        android:icon="@drawable/outline_add_home_24"
+        android:title="Posts" />
+
+    <item
+        android:id="@+id/nav_search"
+        android:icon="@drawable/outline_feature_search_24"
+        android:title="Search" />
+
+    <item
+        android:id="@+id/nav_create"
+        android:icon="@drawable/outline_add_24"
+        android:title="Post" />
+
+    <item
+        android:id="@+id/nav_chat"
+        android:icon="@drawable/outline_chat_24"
+        android:title="Chat" />
+
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/outline_account_circle_24"
+        android:title="Profile" />
+
+</menu>
