@@ -1,11 +1,15 @@
 package com.nomoreproblem.postpound
+import android.os.Parcelable
+import kotlinx.parcelize.Parcelize
 
+@Parcelize
 class ClassUsers (
-    var id: Int,
+    var user_id: Int,
     var username: String,
     var email: String,
     var password: String,
     var bio: String,
     var followers: Int,
-    var profilePicture: String
-)
+    var following: Int,
+    var profile_picture: String
+) : Parcelable

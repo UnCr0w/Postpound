@@ -1,9 +1,11 @@
 package com.nomoreproblem.postpound
 
 class ClassPosts (
-    var id: Int,
+    var post_id: Int,
+    var user_id: Int,
     var caption: String,
     var image: String,
     var likes: Int,
-    var createdAt: String
+    var created_at: String,
+    var updated_at: String
 )
