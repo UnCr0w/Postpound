@@ -1,8 +1,11 @@
 package com.nomoreproblem.postpound
 
+import android.content.Context
+import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.viewpager2.widget.ViewPager2
@@ -13,7 +16,20 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     val fragments: ArrayList<Fragment> = ArrayList();
 
+    companion object{
+        const val THEME_PREFS = "com.nomoreproblem.postpound.THEME_PREFS"
+    }
+
+    fun readThemePrefs(): Int {
+        val sharedFile = THEME_PREFS
+
+        val shared: SharedPreferences = getSharedPreferences(sharedFile, Context.MODE_PRIVATE )
+
+        return shared.getInt(MainActivity.THEME_PREFS,AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        AppCompatDelegate.setDefaultNightMode(readThemePrefs())
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
