@@ -1,8 +1,11 @@
 package com.nomoreproblem.postpound
 
+import android.content.Context
+import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.viewpager2.widget.ViewPager2
@@ -18,12 +21,22 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         val ACCOUNT = "account_login";
+        const val THEME_PREFS = "com.nomoreproblem.postpound.THEME_PREFS"
     }
 
     var account: ClassUsers? = null
     val fragments: ArrayList<Fragment> = ArrayList();
 
+    fun readThemePrefs(): Int {
+        val sharedFile = THEME_PREFS
+
+        val shared: SharedPreferences = getSharedPreferences(sharedFile, Context.MODE_PRIVATE )
+
+        return shared.getInt(MainActivity.THEME_PREFS,AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        AppCompatDelegate.setDefaultNightMode(readThemePrefs())
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -53,9 +66,11 @@ class MainActivity : AppCompatActivity() {
         // 2. Switch ViewPager2 page when tapping a bottom nav item
         binding.bottomNavigationView.setOnItemSelectedListener {
             binding.viewPager.currentItem = when (it.itemId) {
-                R.id.itemHome -> 0
-                R.id.itemChat -> 1
-                R.id.itemProfile -> 2
+                R.id.nav_posts -> 0
+                R.id.nav_search -> 1
+                R.id.nav_create -> 2
+                R.id.nav_chat -> 3
+                R.id.nav_profile -> 4
                 else -> 0
             }
             true
@@ -63,4 +78,8 @@ class MainActivity : AppCompatActivity() {
     }
 
 
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 7151c88f5cf684261b302c6356f03ca98526018c
