@@ -41,7 +41,7 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        account = intent.getParcelableExtra(ACCOUNT, ClassUsers::class.java)
+        account = intent.getSerializable(ACCOUNT, ClassUsers::class.java)
         //account = BundleCompat.getParcelable(it, ACCOUNT, ClassUser::class.java) as ClassUsers
 
         if(account == null){
@@ -77,9 +77,5 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+}
 
-<<<<<<< HEAD
-}
-=======
-}
->>>>>>> 7151c88f5cf684261b302c6356f03ca98526018c

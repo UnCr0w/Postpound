@@ -40,7 +40,7 @@ class LoginActivity : AppCompatActivity() {
                         account = Gson().fromJson(data.toString(), sType) as ClassUsers
 
                         val intent = Intent (this, MainActivity::class.java)
-                        intent.putExtra(MainActivity.ACCOUNT, account)
+                        intent.putSerializable(MainActivity.ACCOUNT, account)
                         startActivity(intent)
                         finish()
 

@@ -1,8 +1,7 @@
 package com.nomoreproblem.postpound
-import android.os.Parcelable
-import kotlinx.parcelize.Parcelize
+import java.io.Serializable
 
-@Parcelize
+
 class ClassUsers (
     var user_id: Int,
     var username: String,
@@ -12,4 +11,4 @@ class ClassUsers (
     var followers: Int,
     var following: Int,
     var profile_picture: String
-) : Parcelable
+) : Serializable
