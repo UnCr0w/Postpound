@@ -55,6 +55,12 @@ class FeedPostAdapter(private val posts: ArrayList<ClassFeedPost>, private val u
             .centerCrop()
             .into(holder.binding.imgReelMedia)
 
+        Picasso.get()
+            .load(user?.profile_picture)
+            .fit()
+            .centerCrop()
+            .into(holder.binding.imgAvatar)
+
         i = 0
         while(i < userLike!!.count()){
             if(userLike[i] == post.post_id){
@@ -94,7 +100,7 @@ class FeedPostAdapter(private val posts: ArrayList<ClassFeedPost>, private val u
             ) {
                 override fun getParams() = hashMapOf(
                     "user_id" to user?.user_id.toString(),
-                    "post_id" to posts[holder.adapterPosition].post_id.toString()
+                    "post_id" to post.post_id.toString()
                 )
             }
             q.add(stringRequest)

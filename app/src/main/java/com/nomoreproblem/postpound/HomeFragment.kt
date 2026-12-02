@@ -37,15 +37,14 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        fetchPosts()
         fetchUsers()
+        fetchPosts()
         fetchUserLike()
 
         feedAdapter = FeedPostAdapter(samplePosts, sampleUsers, userLike)
         binding.rvReels.layoutManager = LinearLayoutManager(activity)
         binding.rvReels.setHasFixedSize(true)
         binding.rvReels.adapter = feedAdapter
-
     }
 
     private fun fetchUsers() {
@@ -77,10 +76,18 @@ class HomeFragment : Fragment() {
             },
             { error ->
                 Log.e("POSTPOUND_VOLLEY", "Volley error: ${error.message}")
-                Toast.makeText(requireContext(), "Failed to connect to server", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "Failed to connect to server", Toast.LENGTH_SHORT)
+                    .show()
             }
         )
         queue.add(stringRequest)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        fetchUsers()
+        fetchPosts()
+        fetchUserLike()
     }
 
     private fun fetchPosts() {

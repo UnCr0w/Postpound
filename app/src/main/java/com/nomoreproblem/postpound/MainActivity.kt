@@ -42,8 +42,8 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            account = intent.getSerializableExtra(ACCOUNT, ClassUsers::class.java)
+        account = intent.extras?.let {
+            BundleCompat.getSerializable(it, ACCOUNT, ClassUsers::class.java)
         }
 
         if(account == null){
@@ -52,9 +52,11 @@ class MainActivity : AppCompatActivity() {
             finish()
         }
 
-        fragments.add(HomeFragment());
-        fragments.add(ChatFragment());
-        fragments.add(ProfileFragment());
+        fragments.add(HomeFragment())
+        fragments.add(SearchFragment())
+        fragments.add(CreatePostFragment())
+        fragments.add(ChatFragment())
+        fragments.add(ProfileFragment())
 
         binding.viewPager.adapter = ViewPagerAdapter(this, fragments);
         // 1. Update bottom nav icon when swiping ViewPager2
@@ -78,5 +80,9 @@ class MainActivity : AppCompatActivity() {
             true
         }
     }
+    fun navigateToFeed() {
+        binding.viewPager.currentItem = 0
+    }
+
 }
 
