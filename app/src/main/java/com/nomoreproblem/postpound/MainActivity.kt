@@ -11,10 +11,10 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.viewpager2.widget.ViewPager2
 import androidx.fragment.app.Fragment
 import com.nomoreproblem.postpound.databinding.ActivityMainBinding
-import android.content.SharedPreferences
 import android.content.Intent
-import android.content.Context
+import android.os.Build
 import androidx.core.os.BundleCompat
+import kotlinx.serialization.descriptors.StructureKind
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -41,8 +41,9 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        account = intent.getSerializable(ACCOUNT, ClassUsers::class.java)
-        //account = BundleCompat.getParcelable(it, ACCOUNT, ClassUser::class.java) as ClassUsers
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            account = intent.getSerializableExtra(ACCOUNT, ClassUsers::class.java)
+        }
 
         if(account == null){
             val intent = Intent (this, LoginActivity::class.java)
@@ -76,6 +77,5 @@ class MainActivity : AppCompatActivity() {
             true
         }
     }
-
 }
 

@@ -4,7 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
+//import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -15,6 +15,8 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.nomoreproblem.postpound.databinding.ActivityLoginBinding
 import org.json.JSONObject
+//import kotlin.collections.hash
+import java.io.Serializable
 
 class LoginActivity : AppCompatActivity() {
 
@@ -40,7 +42,7 @@ class LoginActivity : AppCompatActivity() {
                         account = Gson().fromJson(data.toString(), sType) as ClassUsers
 
                         val intent = Intent (this, MainActivity::class.java)
-                        intent.putSerializable(MainActivity.ACCOUNT, account)
+                        intent.putExtra(MainActivity.ACCOUNT, account)
                         startActivity(intent)
                         finish()
 
@@ -64,15 +66,11 @@ class LoginActivity : AppCompatActivity() {
             q.add(stringRequest)
         }
 
+        binding.btnRegister.setOnClickListener {
+            val intent = Intent (this, RegisterActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
     }
 
-//    companion object{
-//        @JvmStatic
-//        fun newInstance(act: ClassUsers ) =
-//            LoginActivity().apply{
-//                arguments = Bundle().apply {
-//                    putParcelableArrayList(ACCOUNT, act)
-//                }
-//            }
-//    }
 }

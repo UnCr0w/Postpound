@@ -1,18 +1,27 @@
 package com.nomoreproblem.postpound
 
 import android.app.DatePickerDialog
+import android.content.Intent
 import android.icu.util.Calendar
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.util.Log
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.android.volley.Request
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import com.nomoreproblem.postpound.databinding.ActivityRegisterBinding
+import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Locale
 
 class RegisterActivity : AppCompatActivity() {
 
+    var account : ClassUsers? = null;
     private lateinit var binding: ActivityRegisterBinding
 
     private fun showDialogDatePicker(){
@@ -45,5 +54,57 @@ class RegisterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        binding.btnRegister.setOnClickListener {
+            val q = Volley.newRequestQueue(this)
+            val url = "http://20.189.120.53/postpound/register.php"
+            val stringRequest = object : StringRequest(
+                Request.Method.POST,
+                url,
+                {
+                    Log.d("apiresult", it)
+                    val obj = JSONObject(it)
+                    if(obj.getString("result").lowercase() == "success"){
+                        var id = obj.getInt("user_id")
+                        var user_email = binding.txtInputEmail.text.toString()
+                        var user_name = binding.txtInputUsername.text.toString()
+                        var dob = binding.txtInputBD.text.toString()
+                        var profile_pic = binding.txtInputProfilePicture.text.toString()
+                        var pw = binding.txtInputPassword.text.toString()
+
+                        account = ClassUsers(id, user_name, user_email, dob, pw, "", 0, 0, profile_pic)
+                        val intent = Intent (this, MainActivity::class.java)
+                        intent.putExtra(MainActivity.ACCOUNT, account)
+                        startActivity(intent)
+                        finish()
+
+                    } else {
+                        Toast.makeText(
+                            this,
+                            "Register Failed",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                },
+                {
+                    Log.e("apiresult", it.message.toString())
+                }
+            ) {
+                override fun getParams() = hashMapOf(
+                    "email" to binding.txtInputEmail.text.toString(),
+                    "username" to binding.txtInputUsername.text.toString(),
+                    "dob" to binding.txtInputBD.text.toString(),
+                    "profile_picture" to binding.txtInputProfilePicture.text.toString(),
+                    "password" to binding.txtInputPassword.text.toString()
+                )
+            }
+            q.add(stringRequest)
+        }
+
+        binding.btnLogin.setOnClickListener {
+            val intent = Intent (this, LoginActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
     }
 }
