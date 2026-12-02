@@ -102,7 +102,7 @@ class RegisterActivity : AppCompatActivity() {
                 override fun getParams() = hashMapOf(
                     "email" to binding.txtInputEmail.text.toString(),
                     "username" to binding.txtInputUsername.text.toString(),
-                    "dob" to binding.txtInputBD.text.toString(),
+                    "dob" to binding.txtInputBD.tag.toString(),
                     "profile_picture" to binding.txtInputProfilePicture.text.toString(),
                     "password" to binding.txtInputPassword.text.toString()
                 )

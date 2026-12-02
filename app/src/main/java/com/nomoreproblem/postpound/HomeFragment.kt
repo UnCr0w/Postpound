@@ -170,7 +170,17 @@ class HomeFragment : Fragment() {
     queue.add(stringRequest)
     }
 
-    public fun likePost(){
+    public fun userProfile(user: ClassUsers? = null){
+        var detailUser = UserFragment()
+        var bundle = Bundle()
+        bundle.putSerializable(UserFragment.USER, user)
+        detailUser.arguments = bundle
+
+        requireActivity().supportFragmentManager.beginTransaction().apply {
+            this.replace(R.id.viewPager, detailUser)
+            this.addToBackStack(null)
+            this.commit()
+        }
 
     }
 }

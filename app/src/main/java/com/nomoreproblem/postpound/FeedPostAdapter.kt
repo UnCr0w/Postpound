@@ -2,6 +2,7 @@ package com.nomoreproblem.postpound
 
 import android.R
 import android.content.Intent
+import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -70,6 +71,17 @@ class FeedPostAdapter(private val posts: ArrayList<ClassFeedPost>, private val u
             i++
         }
 
+        holder.binding.imgAvatar.setOnClickListener {
+            var homeFragment = HomeFragment()
+            homeFragment.userProfile(user)
+
+//            val intent = Intent (
+//                holder.itemView.context,
+//                UserFragment::class.java)
+//            intent.putExtra(UserFragment.USER, user)
+//            holder.itemView.context.startActivity(intent)
+
+        }
         holder.binding.btnLike.setOnClickListener {
             isLiked = !isLiked
             val isLikedValue: String
@@ -99,7 +111,7 @@ class FeedPostAdapter(private val posts: ArrayList<ClassFeedPost>, private val u
                 }
             ) {
                 override fun getParams() = hashMapOf(
-                    "user_id" to MainActivity.account.user_id.toString(),
+                    "user_id" to MainActivity.account?.user_id.toString(),
                     "post_id" to post.post_id.toString()
                 )
             }
