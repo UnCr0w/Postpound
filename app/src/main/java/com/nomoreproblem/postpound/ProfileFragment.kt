@@ -1,21 +1,36 @@
 package com.nomoreproblem.postpound
 
 import android.content.Context
+import android.content.SharedPreferences
+import android.content.res.Configuration
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
+import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
 import androidx.fragment.app.Fragment
+import com.nomoreproblem.postpound.MainActivity.Companion.THEME_PREFS
 import com.nomoreproblem.postpound.databinding.FragmentProfileBinding
 import com.squareup.picasso.Picasso
-
 class ProfileFragment : Fragment() {
 
     private lateinit var binding: FragmentProfileBinding
 
+    fun saveThemePrefs(value: Int ){
+        val sharedFile = MainActivity.THEME_PREFS
+
+        val shared: SharedPreferences = requireContext().getSharedPreferences(sharedFile, Context.MODE_PRIVATE )
+
+        val editor:SharedPreferences.Editor = shared.edit()
+        editor.putInt(MainActivity.THEME_PREFS, value)
+        editor.apply()
+    }
     private val presetNames = listOf(
         "Select Avatar Preset...",
         "Avatar 1",
@@ -102,6 +117,34 @@ class ProfileFragment : Fragment() {
                 .apply()
 
             Toast.makeText(requireContext(), "Profile updated!", Toast.LENGTH_SHORT).show()
+        }
+
+        updateThemeButton()
+
+        binding.btnToggleTheme.setOnClickListener {
+            val newMode = if (isDarkModeActive()) {
+                AppCompatDelegate.MODE_NIGHT_NO
+            } else {
+                AppCompatDelegate.MODE_NIGHT_YES
+            }
+            saveThemePrefs(newMode)
+            AppCompatDelegate.setDefaultNightMode(newMode)
+
+            Log.d("THEME", newMode.toString())
+        }
+
+    }
+    private fun isDarkModeActive(): Boolean {
+        val currentNightMode =
+            requireContext().resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        return currentNightMode == Configuration.UI_MODE_NIGHT_YES
+    }
+
+    private fun updateThemeButton() {
+        if (isDarkModeActive()) {
+            binding.btnToggleTheme.setIconResource(R.drawable.ic_light_mode_toggle)
+        } else {
+            binding.btnToggleTheme.setIconResource(R.drawable.ic_dark_mode_toggle)
         }
     }
 }

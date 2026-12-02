@@ -47,6 +47,7 @@ class HomeFragment : Fragment() {
 
     private fun fetchPosts() {
         // Remember to change url based on your url
+//        val url = "http://10.0.2.2/postpound/get_post.php"
         val url = "http://20.189.120.53/postpound/get_post.php"
         val queue = Volley.newRequestQueue(requireContext())
 
@@ -62,14 +63,7 @@ class HomeFragment : Fragment() {
                         val listType = object : TypeToken<ArrayList<FeedPost>>() {}.type
                         val fetchedPosts: ArrayList<FeedPost> = gson.fromJson(dataArray, listType)
 
-                        for (post in fetchedPosts) {
-                            if (post.username.isNullOrEmpty()) post.username = "john_doe"
-                            if (post.location.isNullOrEmpty()) post.location = "Surabaya"
-                        }
-
                         samplePosts.clear()
-                        samplePosts.addAll(fetchedPosts)
-                        feedAdapter.notifyDataSetChanged()
                         samplePosts.addAll(fetchedPosts)
                         feedAdapter.notifyDataSetChanged()
                     } else {
