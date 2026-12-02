@@ -96,7 +96,7 @@ class CreatePostFragment : Fragment() {
                 params["user_id"] = currentUser.user_id.toString()
                 params["caption"] = caption
                 params["image_url"] = imageUrl
-                params["location"] = ""
+                params["location"] = location
                 return params
             }
         }
