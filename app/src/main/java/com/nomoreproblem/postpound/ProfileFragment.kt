@@ -14,8 +14,11 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
 import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
+import androidx.core.os.BundleCompat
 import androidx.fragment.app.Fragment
+import com.nomoreproblem.postpound.MainActivity.Companion.ACCOUNT
 import com.nomoreproblem.postpound.MainActivity.Companion.THEME_PREFS
+import com.nomoreproblem.postpound.MainActivity.Companion.account
 import com.nomoreproblem.postpound.databinding.FragmentProfileBinding
 import com.squareup.picasso.Picasso
 class ProfileFragment : Fragment() {
@@ -65,17 +68,20 @@ class ProfileFragment : Fragment() {
 
         val shared = requireActivity().getSharedPreferences("postpound_prefs", Context.MODE_PRIVATE)
 
+        var account: ClassUsers? = MainActivity.account
+
         // Load saved profile data if available
         val savedEmail = shared.getString("email", "user@gmail.com")
         val savedFullname = shared.getString("fullname", "Peter Star")
         selectedAvatarUrl = shared.getString("profile_picture", "") ?: ""
 
-        binding.editEmail.setText(savedEmail)
-        binding.editFullname.setText(savedFullname)
+        binding.editEmail.setText(account?.email)
+        binding.editFullname.setText(account?.username)
+        binding.editPassword.setText(account?.password)
 
         if (selectedAvatarUrl.isNotEmpty()) {
             Picasso.get()
-                .load(selectedAvatarUrl)
+                .load(account?.profile_picture)
                 .placeholder(R.drawable.outline_account_circle_24)
                 .error(R.drawable.outline_account_circle_24)
                 .into(binding.imgAvatar)

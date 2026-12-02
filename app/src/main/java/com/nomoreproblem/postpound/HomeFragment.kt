@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.android.volley.Request
@@ -41,7 +42,13 @@ class HomeFragment : Fragment() {
         fetchPosts()
         fetchUserLike()
 
-        feedAdapter = FeedPostAdapter(samplePosts, sampleUsers, userLike)
+        feedAdapter = FeedPostAdapter(
+            samplePosts,
+            sampleUsers,
+            userLike
+            ) { user ->
+            onUserClick(user)
+        }
         binding.rvReels.layoutManager = LinearLayoutManager(activity)
         binding.rvReels.setHasFixedSize(true)
         binding.rvReels.adapter = feedAdapter
@@ -170,16 +177,13 @@ class HomeFragment : Fragment() {
     queue.add(stringRequest)
     }
 
-    public fun userProfile(user: ClassUsers? = null){
-        var detailUser = UserFragment()
-        var bundle = Bundle()
-        bundle.putSerializable(UserFragment.USER, user)
-        detailUser.arguments = bundle
+    public fun onUserClick(user: ClassUsers?){
+        var detailUser = UserFragment.newInstance(user)
 
         requireActivity().supportFragmentManager.beginTransaction().apply {
-            this.replace(R.id.viewPager, detailUser)
-            this.addToBackStack(null)
-            this.commit()
+            add(R.id.fragmentContainer, detailUser)
+            addToBackStack(null)
+            commit()
         }
 
     }

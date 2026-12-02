@@ -17,9 +17,14 @@ import com.google.gson.reflect.TypeToken
 import com.nomoreproblem.postpound.databinding.ItemReelBinding
 import com.squareup.picasso.Picasso
 import org.json.JSONObject
+import androidx.fragment.app.Fragment
 
-class FeedPostAdapter(private val posts: ArrayList<ClassFeedPost>, private val users: ArrayList<ClassUsers>? = null, private val userLike: ArrayList<Int>? = null) :
-    RecyclerView.Adapter<FeedPostAdapter.PostViewHolder>() {
+class FeedPostAdapter(
+    private val posts: ArrayList<ClassFeedPost>,
+    private val users: ArrayList<ClassUsers>? = null,
+    private val userLike: ArrayList<Int>? = null,
+    private val onUserClick: (ClassUsers?) -> Unit
+) : RecyclerView.Adapter<FeedPostAdapter.PostViewHolder>() {
 
     class PostViewHolder(val binding: ItemReelBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -72,8 +77,10 @@ class FeedPostAdapter(private val posts: ArrayList<ClassFeedPost>, private val u
         }
 
         holder.binding.imgAvatar.setOnClickListener {
-            var homeFragment = HomeFragment()
-            homeFragment.userProfile(user)
+            onUserClick(user)
+            //listener?.onUserClick(user)
+//            var homeFragment = HomeFragment()
+//            homeFragment.userProfile(user)
 
 //            val intent = Intent (
 //                holder.itemView.context,

@@ -31,7 +31,11 @@ class SearchFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        postAdapter = FeedPostAdapter(postList)
+        postAdapter = FeedPostAdapter(
+            postList,
+        ) { user ->
+            onUserClick(user!!)
+        }
         binding.rvSearchResults.layoutManager = LinearLayoutManager(requireContext())
         binding.rvSearchResults.adapter = postAdapter
 
@@ -107,5 +111,16 @@ class SearchFragment : Fragment() {
         ) {}
 
         queue.add(request)
+    }
+
+    public fun onUserClick(user: ClassUsers?){
+        var detailUser = UserFragment.newInstance(user)
+
+        requireActivity().supportFragmentManager.beginTransaction().apply {
+            add(R.id.fragmentContainer, detailUser)
+            addToBackStack(null)
+            commit()
+        }
+
     }
 }
