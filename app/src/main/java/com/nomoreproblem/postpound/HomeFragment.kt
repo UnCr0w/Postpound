@@ -38,7 +38,10 @@ class HomeFragment : Fragment() {
         binding.rvReels.layoutManager = LinearLayoutManager(activity)
         binding.rvReels.setHasFixedSize(true)
         binding.rvReels.adapter = feedAdapter
+    }
 
+    override fun onResume() {
+        super.onResume()
         fetchPosts()
     }
 
