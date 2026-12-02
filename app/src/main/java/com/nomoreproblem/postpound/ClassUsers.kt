@@ -10,5 +10,7 @@ class ClassUsers (
     var bio: String,
     var followers: Int,
     var following: Int,
-    var profile_picture: String
+    var profile_picture: String,
+    var created_at: String,
+    var updated_at: String
 ) : Serializable

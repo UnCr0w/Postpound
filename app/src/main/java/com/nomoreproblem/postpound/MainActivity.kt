@@ -21,10 +21,11 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         val ACCOUNT = "account_login";
+        var account: ClassUsers? = null
         const val THEME_PREFS = "com.nomoreproblem.postpound.THEME_PREFS"
     }
 
-    var account: ClassUsers? = null
+
     val fragments: ArrayList<Fragment> = ArrayList();
 
     fun readThemePrefs(): Int {

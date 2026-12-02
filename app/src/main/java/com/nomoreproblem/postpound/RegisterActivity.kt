@@ -77,7 +77,7 @@ class RegisterActivity : AppCompatActivity() {
                         var profile_pic = binding.txtInputProfilePicture.text.toString()
                         var pw = binding.txtInputPassword.text.toString()
 
-                        account = ClassUsers(id, user_name, user_email, dob, pw, "", 0, 0, profile_pic)
+                        account = ClassUsers(id, user_name, user_email, dob, pw, "", 0, 0, profile_pic, "", "")
                         val intent = Intent (this, MainActivity::class.java)
                         intent.putExtra(MainActivity.ACCOUNT, account)
                         startActivity(intent)

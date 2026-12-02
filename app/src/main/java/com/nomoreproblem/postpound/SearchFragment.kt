@@ -16,7 +16,7 @@ import org.json.JSONObject
 class SearchFragment : Fragment() {
 
     private lateinit var binding: FragmentSearchBinding
-    private val postList = ArrayList<FeedPost>()
+    private val postList = ArrayList<ClassFeedPost>()
     private lateinit var postAdapter: FeedPostAdapter
 
     override fun onCreateView(
@@ -53,41 +53,38 @@ class SearchFragment : Fragment() {
         }
     }
 
-    private fun searchPosts(query: String) {
+    private fun searchPosts(query: String)  {
         binding.txtSearchResult.text = "Searching posts..."
         val url = "http://20.189.120.53/postpound/get_post.php"
         val queue = Volley.newRequestQueue(requireContext())
 
-        val request = StringRequest(
-            Request.Method.GET,
+        val request = object : StringRequest(
+            Request.Method.POST,
             url,
             { response ->
                 postList.clear()
                 val json = JSONObject(response)
 
-                if (json.optString("result") == "SUCCESS") {
+                if (json.optString("result").lowercase() == "success") {
                     val dataArray = json.getJSONArray("data")
                     for (i in 0 until dataArray.length()) {
                         val item = dataArray.getJSONObject(i)
                         val caption = item.getString("caption")
                         val location = item.getString("location")
-                        val username = item.optString(
-                            "username",
-                            "User ${item.getInt("user_id")}"
-                        )
+                        val user_id = item.getInt("user_id")
 
                         if (caption.contains(query, ignoreCase = true) ||
-                            location.contains(query, ignoreCase = true) ||
-                            username.contains(query, ignoreCase = true)
+                            location.contains(query, ignoreCase = true)
                         ) {
-                            val post = FeedPost(
+                            val post = ClassFeedPost(
                                 item.getInt("post_id"),
-                                username,
+                                user_id,
                                 location,
                                 item.getString("image_url"),
                                 caption,
                                 item.getInt("likes"),
-                                item.getBoolean("isLiked")
+                                item.getString("created_at"),
+                                item.getString("updated_at")
                             )
                             postList.add(post)
                         }
@@ -107,7 +104,7 @@ class SearchFragment : Fragment() {
                 binding.txtSearchResult.text = "Network error: ${error.message}"
                 Toast.makeText(requireContext(), "Failed to connect", Toast.LENGTH_SHORT).show()
             }
-        )
+        ) {}
 
         queue.add(request)
     }

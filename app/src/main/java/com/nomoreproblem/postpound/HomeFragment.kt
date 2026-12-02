@@ -20,7 +20,10 @@ class HomeFragment : Fragment() {
 
     private lateinit var binding: FragmentHomeBinding
     private lateinit var feedAdapter: FeedPostAdapter
-    private val samplePosts = ArrayList<FeedPost>()
+
+    private val samplePosts = ArrayList<ClassFeedPost>()
+    private val sampleUsers = ArrayList<ClassUsers>()
+    private val userLike = ArrayList<Int>()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -34,12 +37,50 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        feedAdapter = FeedPostAdapter(samplePosts)
+        fetchPosts()
+        fetchUsers()
+        fetchUserLike()
+
+        feedAdapter = FeedPostAdapter(samplePosts, sampleUsers, userLike)
         binding.rvReels.layoutManager = LinearLayoutManager(activity)
         binding.rvReels.setHasFixedSize(true)
         binding.rvReels.adapter = feedAdapter
 
-        fetchPosts()
+    }
+
+    private fun fetchUsers() {
+        val url = "http://20.189.120.53/postpound/get_user.php"
+        val queue = Volley.newRequestQueue(requireContext())
+
+        val stringRequest = StringRequest(
+            Request.Method.POST,
+            url,
+            { response ->
+                try {
+                    val jsonObject = JSONObject(response)
+                    if (jsonObject.getString("result").lowercase() == "success") {
+                        val dataArray = jsonObject.getJSONArray("data").toString()
+                        val gson = Gson()
+                        val listType = object : TypeToken<ArrayList<ClassUsers>>() {}.type
+                        val fetchedUsers: ArrayList<ClassUsers> = gson.fromJson(dataArray, listType)
+
+                        sampleUsers.clear()
+                        sampleUsers.addAll(fetchedUsers)
+                        feedAdapter.notifyDataSetChanged()
+                    } else {
+                        val msg = jsonObject.optString("message", "No users found")
+                        Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+                    }
+                } catch (e: Exception) {
+                    Log.e("POSTPOUND_JSON", "Parse error: ${e.message}")
+                }
+            },
+            { error ->
+                Log.e("POSTPOUND_VOLLEY", "Volley error: ${error.message}")
+                Toast.makeText(requireContext(), "Failed to connect to server", Toast.LENGTH_SHORT).show()
+            }
+        )
+        queue.add(stringRequest)
     }
 
     private fun fetchPosts() {
@@ -48,17 +89,17 @@ class HomeFragment : Fragment() {
         val url = "http://20.189.120.53/postpound/get_post.php"
         val queue = Volley.newRequestQueue(requireContext())
 
-        val stringRequest = StringRequest(
-            Request.Method.GET,
+        val stringRequest = object : StringRequest(
+            Request.Method.POST,
             url,
             { response ->
                 try {
                     val jsonObject = JSONObject(response)
-                    if (jsonObject.getString("result") == "SUCCESS") {
+                    if (jsonObject.getString("result").lowercase() == "success") {
                         val dataArray = jsonObject.getJSONArray("data").toString()
                         val gson = Gson()
-                        val listType = object : TypeToken<ArrayList<FeedPost>>() {}.type
-                        val fetchedPosts: ArrayList<FeedPost> = gson.fromJson(dataArray, listType)
+                        val listType = object : TypeToken<ArrayList<ClassFeedPost>>() {}.type
+                        val fetchedPosts: ArrayList<ClassFeedPost> = gson.fromJson(dataArray, listType)
 
                         samplePosts.clear()
                         samplePosts.addAll(fetchedPosts)
@@ -75,8 +116,54 @@ class HomeFragment : Fragment() {
                 Log.e("POSTPOUND_VOLLEY", "Volley error: ${error.message}")
                 Toast.makeText(requireContext(), "Failed to connect to server", Toast.LENGTH_SHORT).show()
             }
-        )
-
+        ) {
+            override fun getParams() = hashMapOf(
+                "account_id" to MainActivity.account?.user_id.toString()
+            )
+        }
         queue.add(stringRequest)
+    }
+
+    private fun fetchUserLike() {
+        val url = "http://20.189.120.53/postpound/get_user_like.php"
+        val queue = Volley.newRequestQueue(requireContext())
+
+        val stringRequest = object : StringRequest(
+            Request.Method.POST,
+            url,
+            { response ->
+                try {
+                    val jsonObject = JSONObject(response)
+                    if (jsonObject.getString("result").lowercase() == "success") {
+                        val dataArray = jsonObject.getJSONArray("data").toString()
+                        val gson = Gson()
+                        val listType = object : TypeToken<ArrayList<Int>>() {}.type
+                        val fetchedPostLike: ArrayList<Int> = gson.fromJson(dataArray, listType)
+
+                        userLike.clear()
+                        userLike.addAll(fetchedPostLike)
+                        feedAdapter.notifyDataSetChanged()
+                    } else {
+                        val msg = jsonObject.optString("message", "No posts like found")
+                        Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+                    }
+                } catch (e: Exception) {
+                    Log.e("POSTPOUND_JSON", "Parse error: ${e.message}")
+                }
+            },
+            { error ->
+                Log.e("POSTPOUND_VOLLEY", "Volley error: ${error.message}")
+                Toast.makeText(requireContext(), "Failed to connect to server", Toast.LENGTH_SHORT).show()
+            }
+        ) {
+            override fun getParams() = hashMapOf(
+                "user_id" to MainActivity.account?.user_id.toString()
+            )
+        }
+    queue.add(stringRequest)
+    }
+
+    public fun likePost(){
+
     }
 }
