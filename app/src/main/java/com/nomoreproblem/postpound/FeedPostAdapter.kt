@@ -99,7 +99,7 @@ class FeedPostAdapter(private val posts: ArrayList<ClassFeedPost>, private val u
                 }
             ) {
                 override fun getParams() = hashMapOf(
-                    "user_id" to user?.user_id.toString(),
+                    "user_id" to MainActivity.account.user_id.toString(),
                     "post_id" to post.post_id.toString()
                 )
             }
