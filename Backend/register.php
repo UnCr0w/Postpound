@@ -17,6 +17,18 @@ if (isset($_POST['username'])) {
     $profile_picture = (string) $_POST['profile_picture'] ??'';
     $password = (string) hash("sha256", $_POST['password'] ?? '');
 
+    $sql = "SELECT * from users where users.email = ?;";
+    $stmt = $c-> prepare($sql);
+    $stmt->bind_param ("s", $email);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if($result->num_rows > 0){
+        $info = array("result" => "ERROR", "message" => "Email has been used, choose another email");
+        echo json_encode($info);
+        die();
+    }
+
     $sql = "INSERT INTO users (username, email, date_of_birth, profile_picture, password) values (?, ?, ?, ?, ?);";
     $stmt = $c->prepare($sql);
     $stmt->bind_param("sssss", $username, $email, $dob, $profile_picture, $password);
@@ -29,7 +41,10 @@ if (isset($_POST['username'])) {
     );
     echo json_encode($info);
 } else {
-    $info = array("result" => "ERROR", "message" => "problem");
+    $info = array("result" => "ERROR", "message" => "Register Failed");
     echo json_encode($info);
 }
+
+$stmt->close();
+$conn->close();
 ?>

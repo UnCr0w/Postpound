@@ -5,6 +5,7 @@ import android.content.Intent
 import android.icu.util.Calendar
 import android.os.Bundle
 import android.util.Log
+import android.view.KeyEvent
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -15,6 +16,7 @@ import com.android.volley.toolbox.Volley
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.nomoreproblem.postpound.databinding.ActivityRegisterBinding
+import com.squareup.picasso.Picasso
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -48,12 +50,15 @@ class RegisterActivity : AppCompatActivity() {
             month,
             day
         )
+        datePickerDialog.show()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        binding.txtInputBD.setOnClickListener { showDialogDatePicker() }
 
         binding.btnRegister.setOnClickListener {
             val q = Volley.newRequestQueue(this)
@@ -81,13 +86,17 @@ class RegisterActivity : AppCompatActivity() {
                     } else {
                         Toast.makeText(
                             this,
-                            "Register Failed",
+                            obj.getString("message"),
                             Toast.LENGTH_SHORT
                         ).show()
                     }
                 },
                 {
-                    Log.e("apiresult", it.message.toString())
+                    Toast.makeText(
+                        this,
+                        "Can not connect to API",
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             ) {
                 override fun getParams() = hashMapOf(
@@ -105,6 +114,18 @@ class RegisterActivity : AppCompatActivity() {
             val intent = Intent (this, LoginActivity::class.java)
             startActivity(intent)
             finish()
+        }
+
+        binding.txtInputProfilePicture.setOnKeyListener { v, keycode, event ->
+            if (keycode == KeyEvent.KEYCODE_ENTER) {
+                val url = binding.txtInputProfilePicture.text.toString()
+                val builder = Picasso.Builder (this)
+                builder.listener{ picasso, uri, exception ->
+                    exception.printStackTrace()
+                }
+                builder.build().load(url).into(binding.imgProfilePicture)
+            }
+            true
         }
     }
 }
