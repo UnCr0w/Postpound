@@ -36,7 +36,7 @@ class RegisterActivity : AppCompatActivity() {
             this,
             { _, selectedYear, selectedMonth, selectedDay ->
                 val selectedDate = Calendar.getInstance()
-                selectedDate.set(selectedYear, selectedMonth, selectedMonth)
+                selectedDate.set(selectedYear, selectedMonth, selectedDay)
 
                 val displayFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
                 val displayDate = displayFormat.format(selectedDate.time)
@@ -66,46 +66,44 @@ class RegisterActivity : AppCompatActivity() {
             val stringRequest = object : StringRequest(
                 Request.Method.POST,
                 url,
-                {
-                    Log.d("apiresult", it)
-                    val obj = JSONObject(it)
-                    if(obj.getString("result").lowercase() == "success"){
-                        var id = obj.getInt("user_id")
-                        var user_email = binding.txtInputEmail.text.toString()
-                        var user_name = binding.txtInputUsername.text.toString()
-                        var dob = binding.txtInputBD.text.toString()
-                        var profile_pic = binding.txtInputProfilePicture.text.toString()
-                        var pw = binding.txtInputPassword.text.toString()
+                { response ->
+                    Log.d("apiresult", response)
+                    val obj = JSONObject(response)
+                    if (obj.getString("result").lowercase() == "success") {
+                        val id = obj.getInt("user_id")
+                        val email = binding.txtInputEmail.text.toString()
+                        val username = binding.txtInputUsername.text.toString()
+                        val dob = formatDateForMySql(binding.txtInputBD.text.toString())
+                        val profile_pic = binding.txtInputProfilePicture.text.toString()
+                        val password = binding.txtInputPassword.text.toString()
 
-                        account = ClassUsers(id, user_name, user_email, dob, pw, "", 0, 0, profile_pic)
-                        val intent = Intent (this, MainActivity::class.java)
+                        account = ClassUsers(id, username, email, dob, password, "", 0, 0, profile_pic)
+                        val intent = Intent(this, MainActivity::class.java)
                         intent.putExtra(MainActivity.ACCOUNT, account)
                         startActivity(intent)
                         finish()
-
                     } else {
-                        Toast.makeText(
-                            this,
-                            obj.getString("message"),
-                            Toast.LENGTH_SHORT
-                        ).show()
+                        Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
                     }
                 },
-                {
-                    Toast.makeText(
-                        this,
-                        "Can not connect to API",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                { error ->
+                    val body = error.networkResponse?.data?.let { String(it, Charsets.UTF_8) }
+                    Log.e("apiresult", "Status: ${error.networkResponse?.statusCode}, Body: $body", error)
+                    Toast.makeText(this, "Can not connect to API", Toast.LENGTH_SHORT).show()
                 }
             ) {
-                override fun getParams() = hashMapOf(
-                    "email" to binding.txtInputEmail.text.toString(),
-                    "username" to binding.txtInputUsername.text.toString(),
-                    "dob" to binding.txtInputBD.text.toString(),
-                    "profile_picture" to binding.txtInputProfilePicture.text.toString(),
-                    "password" to binding.txtInputPassword.text.toString()
-                )
+                override fun getParams(): MutableMap<String, String> {
+                    val mysqlDob = binding.txtInputBD.tag?.toString()
+                        ?: formatDateForMySql(binding.txtInputBD.text.toString())
+
+                    return hashMapOf(
+                        "username" to binding.txtInputUsername.text.toString(),
+                        "email" to binding.txtInputEmail.text.toString(),
+                        "dob" to mysqlDob,
+                        "profile_picture" to binding.txtInputProfilePicture.text.toString(),
+                        "password" to binding.txtInputPassword.text.toString()
+                    )
+                }
             }
             q.add(stringRequest)
         }
@@ -126,6 +124,17 @@ class RegisterActivity : AppCompatActivity() {
                 builder.build().load(url).into(binding.imgProfilePicture)
             }
             true
+        }
+    }
+
+    private fun formatDateForMySql(rawDate: String): String {
+        return try {
+            val inputFormat = java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.US)
+            val outputFormat = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US)
+            val parsed = inputFormat.parse(rawDate)
+            if (parsed != null) outputFormat.format(parsed) else rawDate
+        } catch (e: Exception) {
+            rawDate
         }
     }
 }
