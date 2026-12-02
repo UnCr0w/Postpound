@@ -11,14 +11,21 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.viewpager2.widget.ViewPager2
 import androidx.fragment.app.Fragment
 import com.nomoreproblem.postpound.databinding.ActivityMainBinding
+import android.content.Intent
+import android.os.Build
+import androidx.core.os.BundleCompat
+import kotlinx.serialization.descriptors.StructureKind
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
-    val fragments: ArrayList<Fragment> = ArrayList();
 
-    companion object{
+    companion object {
+        val ACCOUNT = "account_login";
         const val THEME_PREFS = "com.nomoreproblem.postpound.THEME_PREFS"
     }
+
+    var account: ClassUsers? = null
+    val fragments: ArrayList<Fragment> = ArrayList();
 
     fun readThemePrefs(): Int {
         val sharedFile = THEME_PREFS
@@ -33,6 +40,16 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        account = intent.extras?.let {
+            BundleCompat.getSerializable(it, ACCOUNT, ClassUsers::class.java)
+        }
+
+        if(account == null){
+            val intent = Intent (this, LoginActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
 
         fragments.add(HomeFragment())
         fragments.add(SearchFragment())
@@ -62,4 +79,9 @@ class MainActivity : AppCompatActivity() {
             true
         }
     }
+    fun navigateToFeed() {
+        binding.viewPager.currentItem = 0
+    }
+
 }
+
