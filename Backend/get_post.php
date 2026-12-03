@@ -37,6 +37,13 @@ if (isset($_POST["account_id"])) {
         order by p.updated_at desc;";
     $stmt = $c->prepare($sql);
     $stmt->bind_param("i", $user_id);
+} else if (isset($_POST["caption"])){
+    $caption = "%" . $_POST["caption"] . "%";
+    $c->set_charset("UTF8");
+    $sql = "SELECT * from posts p 
+        where p.caption like ?";
+    $stmt = $c->prepare($sql);
+    $stmt->bind_param("s", $caption);
 } else {
     echo json_encode(array("result" => "ERROR", "message" => "No data found"));
 }
@@ -54,6 +61,10 @@ if ($result->num_rows > 0) {
         //$row["isLiked"] = (bool) $row["isLiked"];
         $array[] = $row;
     }
+    echo json_encode(array("result" => "SUCCESS", "data" => $array));
+} 
+else if (isset($_POST["caption"])){
+    $array = array();
     echo json_encode(array("result" => "SUCCESS", "data" => $array));
 } else {
     echo json_encode(array("result" => "ERROR", "message" => "No data found"));

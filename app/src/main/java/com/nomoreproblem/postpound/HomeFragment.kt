@@ -54,6 +54,12 @@ class HomeFragment : Fragment() {
         binding.rvReels.adapter = feedAdapter
     }
 
+    override fun onResume() {
+        super.onResume()
+        fetchUsers()
+        fetchPosts()
+        fetchUserLike()
+    }
     private fun fetchUsers() {
         val url = "http://20.189.120.53/postpound/get_user.php"
         val queue = Volley.newRequestQueue(requireContext())
@@ -88,13 +94,6 @@ class HomeFragment : Fragment() {
             }
         )
         queue.add(stringRequest)
-    }
-
-    override fun onResume() {
-        super.onResume()
-        fetchUsers()
-        fetchPosts()
-        fetchUserLike()
     }
 
     private fun fetchPosts() {
