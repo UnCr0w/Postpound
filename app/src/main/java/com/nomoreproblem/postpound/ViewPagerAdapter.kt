@@ -8,9 +8,9 @@ class ViewPagerAdapter(activity: FragmentActivity, private val account: ClassUse
     override fun createFragment(position: Int): Fragment {
         return when (position) {
             0 -> HomeFragment.newInstance(account)
-            1 -> SearchFragment.newInstance(account)
-            2 -> CreatePostFragment.newInstance(account)
-            3 -> ChatFragment.newInstance(account)
+            1 -> ThreadsFragment.newInstance(account)
+            2 -> ChatFragment.newInstance(account)
+            3 -> SearchFragment.newInstance(account)
             4 -> ProfileFragment.newInstance(account)
             else -> HomeFragment.newInstance(account)
         }
