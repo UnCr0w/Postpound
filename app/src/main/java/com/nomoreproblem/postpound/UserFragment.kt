@@ -29,7 +29,7 @@ import java.lang.Runnable
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
 
 private const val USER = "user_account"
-private const val ARG_PARAM2 = "param2"
+private const val USERLIKES = "user_like"
 
 /**
  * A simple [Fragment] subclass.
@@ -38,24 +38,29 @@ private const val ARG_PARAM2 = "param2"
  */
 class UserFragment : Fragment() {
     // TODO: Rename and change types of parameters
-    private var user_account: ClassUsers? = null
-    //private var param2: String? = null
-
     private lateinit var binding: FragmentUserBinding
     private lateinit var userAdapter: UserProfileAdapter
+
+    private var userAccount: ClassUsers? = null
     private val samplePosts = ArrayList<ClassFeedPost>()
     private val userFollow = ArrayList<Int>()
+    private var userLike : ArrayList<Int>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
             if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                user_account = requireArguments().getSerializable(
-                    "user_account",
+                userAccount = requireArguments().getSerializable(
+                    USER,
                     ClassUsers::class.java
                 ) as ClassUsers
+
+                userLike = requireArguments().getSerializable(
+                    USERLIKES,
+                    ArrayList::class.java
+                ) as? ArrayList<Int>
             } else {
-                user_account = requireArguments().getSerializable(USER) as ClassUsers
+                userAccount = requireArguments().getSerializable(USER) as ClassUsers
             }
             //param2 = it.getString(ARG_PARAM2)
         }
@@ -79,21 +84,22 @@ class UserFragment : Fragment() {
         fetchUserFollow {
             var i: Int = 0
             while(i < userFollow.count()){
-                if(user_account?.user_id == userFollow[i]){
+                if(userAccount?.user_id == userFollow[i]){
                     isFollowed = true;
                     binding.btnFollow.setText("Followed")
+                    break
                 }
                 i++
             }
         }
 
-        binding.txtUsername.setText(user_account?.username)
-        binding.txtFollowers.setText(user_account?.followers.toString())
-        binding.txtFollowing.setText(user_account?.following.toString())
-        binding.txtBio.setText(user_account?.bio)
+        binding.txtUsername.setText(userAccount?.username)
+        binding.txtFollowers.setText(userAccount?.followers.toString())
+        binding.txtFollowing.setText(userAccount?.following.toString())
+        binding.txtBio.setText(userAccount?.bio)
 
         Picasso.get()
-            .load(user_account?.profile_picture)
+            .load(userAccount?.profile_picture)
             .fit()
             .centerCrop()
             .into(binding.imgProfilePicture)
@@ -105,16 +111,16 @@ class UserFragment : Fragment() {
             var url = "";
 
             if (isFollowed) {
-                user_account?.followers += 1
+                userAccount?.followers += 1
                 url = "http://20.189.120.53/postpound/insert_user_follow.php"
                 binding.btnFollow.setText("Followed")
             } else {
-                user_account?.followers -= 1
+                userAccount?.followers -= 1
                 url = "http://20.189.120.53/postpound/delete_user_follow.php"
                 binding.btnFollow.setText("Follow")
             }
 
-            binding.txtFollowers.setText(user_account?.followers.toString())
+            binding.txtFollowers.setText(userAccount?.followers.toString())
             val stringRequest = object : StringRequest(
                 Request.Method.POST,
                 url,
@@ -127,16 +133,21 @@ class UserFragment : Fragment() {
             ) {
                 override fun getParams() = hashMapOf(
                     "follower_id" to MainActivity.account?.user_id.toString(),
-                    "followee_id" to user_account?.user_id.toString()
+                    "followee_id" to userAccount?.user_id.toString()
                 )
             }
             q.add(stringRequest)
         }
 
 
-        userAdapter = UserProfileAdapter(samplePosts)
+        userAdapter = UserProfileAdapter(samplePosts, userLike)
         {
-            user ->
+            posts, post, index ->
+            onPostClick(
+            posts,
+            post,
+            index,
+                userLike)
         }
         binding.rvPosts.layoutManager = GridLayoutManager(
             requireContext(),
@@ -185,12 +196,11 @@ class UserFragment : Fragment() {
             }
         ) {
             override fun getParams() = hashMapOf(
-                "user_id" to user_account?.user_id.toString()
+                "user_id" to userAccount?.user_id.toString()
             )
         }
         queue.add(stringRequest)
     }
-
     private fun fetchUserFollow(onFinished: () -> Unit) {
         val url = "http://20.189.120.53/postpound/get_user_follow.php"
         val queue = Volley.newRequestQueue(requireContext())
@@ -233,16 +243,18 @@ class UserFragment : Fragment() {
         queue.add(stringRequest)
     }
 
-//    public fun onUserClick(user: ClassUsers?){
-//        var detailUser = UserFragment.newInstance(user)
-//
-//        requireActivity().supportFragmentManager.beginTransaction().apply {
-//            add(R.id.fragmentContainer, detailUser)
-//            addToBackStack(null)
-//            commit()
-//        }
-//
-//    }
+    public fun onPostClick(
+        userPost: ArrayList<ClassFeedPost>?,
+        chosenPost: ClassFeedPost?,
+        position: Int,
+        userLike: ArrayList<Int>?){
+        var detailPost = UserPostFragment.newInstance(userPost, chosenPost, position, userLike)
+        requireActivity().supportFragmentManager.beginTransaction().apply {
+            replace(R.id.viewPager, detailPost)
+            addToBackStack(null)
+            commit()
+        }
+    }
 
     companion object {
         /**
@@ -255,10 +267,11 @@ class UserFragment : Fragment() {
          */
         // TODO: Rename and change types and number of parameters
         @JvmStatic
-        fun newInstance(account: ClassUsers?) =
+        fun newInstance(account: ClassUsers?, userLike: ArrayList<Int>) =
             UserFragment().apply {
                 arguments = Bundle().apply {
-                    putSerializable("user_account", account)
+                    putSerializable(USER, account)
+                    putSerializable(USERLIKES, userLike)
                     //putString(ARG_PARAM2, param2)
                 }
             }

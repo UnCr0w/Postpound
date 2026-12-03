@@ -178,10 +178,10 @@ class HomeFragment : Fragment() {
     }
 
     public fun onUserClick(user: ClassUsers?){
-        var detailUser = UserFragment.newInstance(user)
+        var detailUser = UserFragment.newInstance(user, userLike)
 
         requireActivity().supportFragmentManager.beginTransaction().apply {
-            add(R.id.fragmentContainer, detailUser)
+            replace(R.id.fragmentContainer, detailUser)
             addToBackStack(null)
             commit()
         }

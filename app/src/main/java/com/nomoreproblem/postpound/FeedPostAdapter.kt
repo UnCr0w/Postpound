@@ -47,6 +47,7 @@ class FeedPostAdapter(
         while(i < users!!.count()){
             if(users[i].user_id == post.user_id){
                 user = users[i]
+                break
             }
             i++
         }

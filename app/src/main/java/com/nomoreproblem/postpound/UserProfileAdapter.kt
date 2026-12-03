@@ -19,7 +19,8 @@ import org.json.JSONObject
 
 class UserProfileAdapter (
     private val posts: ArrayList<ClassFeedPost>,
-    private val onUserClick: (ClassUsers?) -> Unit
+    private val userLike: ArrayList<Int>?,
+    private val onPostClick: (ArrayList<ClassFeedPost>?, ClassFeedPost?, Int) -> Unit
 ) : RecyclerView.Adapter<UserProfileAdapter.PostViewHolder>()  {
     class PostViewHolder(val binding: ItemPostGridBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -42,6 +43,16 @@ class UserProfileAdapter (
     ) {
         val post = posts[position]
 
+        var i: Int = 0
+        while(i < userLike!!.count()){
+            if(userLike[i] == post.post_id){
+                //bikin heart nya merah how?
+                holder.binding.imgHeart.setImageResource(com.nomoreproblem.postpound.R.drawable.baseline_favorite_24)
+            }
+            i++
+        }
+        holder.binding.txtLikes.setText(post.likes.toString())
+
         Picasso.get()
             .load(post.image_url)
             .fit()
@@ -49,7 +60,7 @@ class UserProfileAdapter (
             .into(holder.binding.imgPost)
 
         holder.binding.imgPost.setOnClickListener {
-
+            onPostClick(posts, post, position)
         }
     }
 
