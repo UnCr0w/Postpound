@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.os.BundleCompat
 import androidx.fragment.app.Fragment
 import com.android.volley.Request
 import com.android.volley.toolbox.StringRequest
@@ -16,6 +17,13 @@ import org.json.JSONObject
 class CreatePostFragment : Fragment() {
 
     private lateinit var binding: FragmentCreatePostBinding
+    private var account: ClassUsers? = null
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        account = arguments?.let {
+            BundleCompat.getSerializable(it, MainActivity.ACCOUNT, ClassUsers::class.java)
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -49,7 +57,7 @@ class CreatePostFragment : Fragment() {
     }
 
     private fun submitPost() {
-        val currentUser = (activity as? MainActivity)?.account
+        val currentUser = MainActivity.account
         if (currentUser == null) {
             Toast.makeText(requireContext(), "User session not found", Toast.LENGTH_SHORT).show()
             return
@@ -102,5 +110,15 @@ class CreatePostFragment : Fragment() {
         }
 
         Volley.newRequestQueue(requireContext()).add(request)
+    }
+
+    companion object {
+        fun newInstance(account: ClassUsers?): CreatePostFragment {
+            return CreatePostFragment().apply {
+                arguments = Bundle().apply {
+                    putSerializable(MainActivity.ACCOUNT, account)
+                }
+            }
+        }
     }
 }

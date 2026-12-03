@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 01, 2026 at 08:14 AM
+-- Generation Time: Dec 03, 2026 at 01:38 PM
 -- Server version: 8.0.46-0ubuntu0.24.04.5
 -- PHP Version: 8.3.6
 
@@ -20,6 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Database: `postpound_db`
 --
+CREATE DATABASE IF NOT EXISTS `postpound_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE `postpound_db`;
 
 -- --------------------------------------------------------
 
@@ -27,6 +29,7 @@ SET time_zone = "+00:00";
 -- Table structure for table `chats`
 --
 
+DROP TABLE IF EXISTS `chats`;
 CREATE TABLE `chats` (
   `chat_id` int NOT NULL,
   `sender_id` int NOT NULL,
@@ -45,7 +48,7 @@ INSERT INTO `chats` (`chat_id`, `sender_id`, `receiver_id`, `message`, `sent_at`
 (1, 1, 2, 'Hey Jane! How are you?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
 (2, 2, 1, 'Hey John! I am doing great. How about you?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
 (3, 1, 2, 'Doing well! Love your latest post.', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
-(4, 2, 1, 'Thank you so much! 😊', '2026-11-27 09:00:07', NULL, NULL),
+(4, 2, 1, 'Thank you so much! 😊', '2026-11-27 09:00:07', NULL, '2026-12-03 13:15:55'),
 (5, 1, 3, 'Hey Alex, are you working on a new project?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
 (6, 3, 1, 'Yes! Building something exciting.', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
 (7, 1, 3, 'That sounds awesome!', '2026-11-27 09:00:07', NULL, NULL),
@@ -54,7 +57,9 @@ INSERT INTO `chats` (`chat_id`, `sender_id`, `receiver_id`, `message`, `sent_at`
 (10, 3, 5, 'Hey Mike! Ready for the weekend?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
 (11, 5, 3, 'Absolutely! Planning a mountain trip.', '2026-11-27 09:00:07', NULL, NULL),
 (12, 6, 7, 'Hey David! How is your fitness journey?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
-(13, 7, 6, 'Going great! Staying consistent 💪', '2026-11-27 09:00:07', NULL, NULL);
+(13, 7, 6, 'Going great! Staying consistent 💪', '2026-11-27 09:00:07', NULL, NULL),
+(14, 1, 3, 'Test', '2026-12-03 13:15:49', NULL, NULL),
+(15, 1, 2, 'Hello', '2026-12-03 13:16:00', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -62,6 +67,7 @@ INSERT INTO `chats` (`chat_id`, `sender_id`, `receiver_id`, `message`, `sent_at`
 -- Table structure for table `hashtags`
 --
 
+DROP TABLE IF EXISTS `hashtags`;
 CREATE TABLE `hashtags` (
   `hashtag_id` int NOT NULL,
   `hashtag` varchar(50) COLLATE utf8mb4_general_ci NOT NULL
@@ -89,6 +95,7 @@ INSERT INTO `hashtags` (`hashtag_id`, `hashtag`) VALUES
 -- Table structure for table `images`
 --
 
+DROP TABLE IF EXISTS `images`;
 CREATE TABLE `images` (
   `image_id` int NOT NULL,
   `post_id` int DEFAULT NULL,
@@ -122,6 +129,7 @@ INSERT INTO `images` (`image_id`, `post_id`, `name`) VALUES
 -- Table structure for table `posts`
 --
 
+DROP TABLE IF EXISTS `posts`;
 CREATE TABLE `posts` (
   `post_id` int NOT NULL,
   `user_id` int NOT NULL,
@@ -152,7 +160,13 @@ INSERT INTO `posts` (`post_id`, `user_id`, `caption`, `location`, `image_url`, `
 (12, 2, 'Reading books and drinking tea 📚', 'Seoul, South Korea', 'https://picsum.photos/id/24/800/600', 2, '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
 (13, 4, 'City lights at night 🌃', 'Tokyo, Japan', 'https://picsum.photos/id/1031/800/600', 2, '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
 (14, 6, 'Fresh flowers make everything better 🌸', 'Amsterdam, Netherlands', 'https://picsum.photos/id/152/800/600', 2, '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
-(15, 3, 'Keep moving forward! 🚀', NULL, 'https://picsum.photos/id/180/800/600', 3, '2026-11-27 09:00:07', '2026-11-27 09:00:07');
+(15, 3, 'Keep moving forward! 🚀', NULL, 'https://picsum.photos/id/180/800/600', 3, '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
+(16, 1, 'Testing new post!', 'Surabaya, Indonesia', 'https://picsum.photos/id/1025/800/600', 1, '2026-12-02 06:48:09', '2026-12-02 06:48:09'),
+(17, 27, 'Gracious Creature around the world!', '', 'http://picsum.photos/id/1024/800/600', 0, '2026-12-02 07:28:09', '2026-12-02 07:28:09'),
+(18, 27, 'Beautiful Skies', '', 'https://picsum.photos/id/1022/800/600', 0, '2026-12-02 08:07:22', '2026-12-02 08:07:22'),
+(19, 27, 'Putting Dog Up for adoption!', 'Paris, France', 'https://picsum.photos/id/237/800/600', 0, '2026-12-02 08:10:52', '2026-12-02 08:10:52'),
+(20, 27, 'Aye Nice View', '', 'https://picsum.photos/id/29/800/600', 2, '2026-12-02 08:44:26', '2026-12-02 08:44:26'),
+(21, 28, 'Me When :)', 'Colombia', 'https://picsum.photos/id/1005/800/600', 1, '2026-12-02 08:55:40', '2026-12-02 08:55:40');
 
 -- --------------------------------------------------------
 
@@ -160,6 +174,7 @@ INSERT INTO `posts` (`post_id`, `user_id`, `caption`, `location`, `image_url`, `
 -- Table structure for table `post_hashtag`
 --
 
+DROP TABLE IF EXISTS `post_hashtag`;
 CREATE TABLE `post_hashtag` (
   `post_id` int NOT NULL,
   `hashtag_id` int NOT NULL
@@ -196,9 +211,37 @@ INSERT INTO `post_hashtag` (`post_id`, `hashtag_id`) VALUES
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `threads`
+--
+
+DROP TABLE IF EXISTS `threads`;
+CREATE TABLE `threads` (
+  `thread_id` int NOT NULL,
+  `user_id` int NOT NULL,
+  `parent_thread_id` int DEFAULT NULL,
+  `content` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `likes` int NOT NULL DEFAULT '0',
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `threads`
+--
+
+INSERT INTO `threads` (`thread_id`, `user_id`, `parent_thread_id`, `content`, `likes`, `created_at`, `updated_at`) VALUES
+(1, 1, NULL, 'Yo Anyone Wanna Have a dinner near my house?', 0, '2026-12-03 12:38:46', '2026-12-03 13:32:32'),
+(2, 2, 1, 'Yesss, i could bring my kids when and where is the party?', 0, '2026-12-03 12:38:46', '2026-12-03 13:32:38'),
+(3, 3, NULL, 'OMG, The newest Show Pixel Monsters Is SO PEAK!', 0, '2026-12-03 12:38:46', '2026-12-03 13:32:42'),
+(4, 4, NULL, 'Pixel Monsters is kinda mid.....', 0, '2026-12-03 12:38:46', '2026-12-03 13:32:44');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `users`
 --
 
+DROP TABLE IF EXISTS `users`;
 CREATE TABLE `users` (
   `user_id` int NOT NULL,
   `username` varchar(100) COLLATE utf8mb4_general_ci NOT NULL,
@@ -218,7 +261,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`user_id`, `username`, `email`, `date_of_birth`, `password`, `bio`, `followers`, `following`, `profile_picture`, `created_at`, `updated_at`) VALUES
-(1, 'john_doe', 'john@example.com', '1995-04-12', 'c2713b62c903791bdefc5a6a99df04d4330de491bbc7a0ca6a5007337e4a6028', 'Photographer and traveler 📸', 6, 3, 'https://i.pravatar.cc/300?img=11', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
+(1, 'john_doe', 'john@example.com', '1995-04-12', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'Photographer and traveler 📸', 7, 3, 'https://i.pravatar.cc/300?img=11', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
 (2, 'jane_smith', 'jane@example.com', '1998-08-23', 'b3b4d0e5e7bfbfa63b26f064da9113904613b4ac71bb3ec74d25bcbdc8ae652a', 'Coffee lover ☕', 4, 2, 'https://i.pravatar.cc/300?img=12', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
 (3, 'alex_dev', 'alex@example.com', '1996-02-15', 'd55deb0fe15b2a2ca808018a499331b6c0d5cc93e3e5f456738f9accb54ecd04', 'Full-stack developer 💻', 4, 2, 'https://i.pravatar.cc/300?img=13', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
 (4, 'sarah_lee', 'sarah@example.com', '1997-11-05', '3a50cb6405891ad6808f7b102a6c33679ad02c0cb8eb6382235db77f806de4dc', 'Exploring the world 🌎', 2, 2, 'https://i.pravatar.cc/300?img=14', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
@@ -227,7 +270,12 @@ INSERT INTO `users` (`user_id`, `username`, `email`, `date_of_birth`, `password`
 (7, 'david_fit', 'david@example.com', '1993-09-14', '90ef5f968bb91c69eef628107466439fe348b7c9f5c2ea0c7a083d90d95200de', 'Fitness enthusiast 💪', 1, 2, 'https://i.pravatar.cc/300?img=17', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
 (8, 'lisa_food', 'lisa@example.com', '2000-01-08', 'e3c11959f40a72e23fbfed83d864d5d2587e4e2ab9041257fe86ac5daa313dfd', 'Food is my love language 🍕', 0, 2, 'https://i.pravatar.cc/300?img=18', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
 (9, 'ryan_music', 'ryan@example.com', '1995-12-21', 'b99885d56f818616ccdf5090a2bd843cb4cbd60132bb37bfbe72912ccfd81acb', 'Music producer 🎵', 0, 2, 'https://i.pravatar.cc/300?img=19', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
-(10, 'olivia_nature', 'olivia@example.com', '1998-07-30', 'fd1ec6bd5ed445c70f66fd76a1ca67b81fade50e55114cdb9da7a77d041e6d6e', 'Nature enthusiast 🌿', 0, 3, 'https://i.pravatar.cc/300?img=20', '2026-11-27 09:00:07', '2026-11-27 09:00:07');
+(10, 'olivia_nature', 'olivia@example.com', '1998-07-30', 'fd1ec6bd5ed445c70f66fd76a1ca67b81fade50e55114cdb9da7a77d041e6d6e', 'Nature enthusiast 🌿', 0, 3, 'https://i.pravatar.cc/300?img=20', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
+(11, 'may', 'may@gmail.com', '2005-05-05', 'ee4d988c65de860fabbfbcd27f73d50bbebe3fba37fe419284f4811389c30bdc', NULL, 0, 1, 'https', '2026-12-02 02:08:01', '2026-12-02 02:08:01'),
+(27, 'finn', 'ady@gmail.com', '2013-05-06', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'lol', '2026-12-02 03:18:46', '2026-12-02 03:18:46'),
+(28, 'Jun', 'TriMegistus@gmail.com', '2009-08-07', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'https://picsum.photos/id/91/200/200', '2026-12-02 08:52:19', '2026-12-02 08:52:19'),
+(29, 'test', 'test@test', '2026-12-01', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'http', '2026-12-02 13:12:53', '2026-12-02 13:12:53'),
+(30, 'lim', 'lim@gmail.com', '2023-12-03', '1e0afa83c8f066fd3f94ed5a3de611a5e2a00cffa764f92de70f4f8d9ef270e6', NULL, 0, 0, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdWXwH8SpaLvDUMeFigkKZbGfsSS7R_-AMbgC-tmOkVQ&s=10\n', '2026-12-03 12:44:35', '2026-12-03 12:44:35');
 
 -- --------------------------------------------------------
 
@@ -235,6 +283,7 @@ INSERT INTO `users` (`user_id`, `username`, `email`, `date_of_birth`, `password`
 -- Table structure for table `user_comment_like`
 --
 
+DROP TABLE IF EXISTS `user_comment_like`;
 CREATE TABLE `user_comment_like` (
   `user_id` int NOT NULL,
   `comment_id` int NOT NULL
@@ -277,24 +326,13 @@ INSERT INTO `user_comment_like` (`user_id`, `comment_id`) VALUES
 (2, 15),
 (4, 15);
 
---
--- Triggers `user_comment_like`
---
-DELIMITER $$
-CREATE TRIGGER `trAfterCommentLikeDelete` AFTER DELETE ON `user_comment_like` FOR EACH ROW BEGIN
-DECLARE likes INT DEFAULT 0$$
-DELIMITER ;
-DELIMITER $$
-CREATE TRIGGER `trAfterCommentLikeInsert` AFTER INSERT ON `user_comment_like` FOR EACH ROW BEGIN
-    DECLARE likes INT DEFAULT 0$$
-DELIMITER ;
-
 -- --------------------------------------------------------
 
 --
 -- Table structure for table `user_follow`
 --
 
+DROP TABLE IF EXISTS `user_follow`;
 CREATE TABLE `user_follow` (
   `user_follow_id` int NOT NULL,
   `follower_id` int DEFAULT '0',
@@ -327,19 +365,8 @@ INSERT INTO `user_follow` (`user_follow_id`, `follower_id`, `followee_id`) VALUE
 (19, 9, 7),
 (20, 10, 1),
 (21, 10, 5),
-(22, 10, 6);
-
---
--- Triggers `user_follow`
---
-DELIMITER $$
-CREATE TRIGGER `trAfterUserFollowDelete` AFTER DELETE ON `user_follow` FOR EACH ROW BEGIN
-DECLARE likes INT DEFAULT 0$$
-DELIMITER ;
-DELIMITER $$
-CREATE TRIGGER `trAfterUserFollowInsert` AFTER INSERT ON `user_follow` FOR EACH ROW BEGIN
-    DECLARE followers INT DEFAULT 0$$
-DELIMITER ;
+(22, 10, 6),
+(27, 11, 1);
 
 -- --------------------------------------------------------
 
@@ -347,6 +374,7 @@ DELIMITER ;
 -- Table structure for table `user_post_comment`
 --
 
+DROP TABLE IF EXISTS `user_post_comment`;
 CREATE TABLE `user_post_comment` (
   `comment_id` int NOT NULL,
   `user_id` int NOT NULL,
@@ -384,6 +412,7 @@ INSERT INTO `user_post_comment` (`comment_id`, `user_id`, `post_id`, `content`, 
 -- Table structure for table `user_post_like`
 --
 
+DROP TABLE IF EXISTS `user_post_like`;
 CREATE TABLE `user_post_like` (
   `user_id` int NOT NULL,
   `post_id` int NOT NULL
@@ -439,19 +468,24 @@ INSERT INTO `user_post_like` (`user_id`, `post_id`) VALUES
 (6, 14),
 (1, 15),
 (2, 15),
-(4, 15);
+(4, 15),
+(11, 16),
+(11, 20),
+(27, 20),
+(11, 21);
+
+-- --------------------------------------------------------
 
 --
--- Triggers `user_post_like`
+-- Table structure for table `user_thread_like`
 --
-DELIMITER $$
-CREATE TRIGGER `trAfterPostLikeDelete` AFTER DELETE ON `user_post_like` FOR EACH ROW BEGIN
-    DECLARE likes INT DEFAULT 0$$
-DELIMITER ;
-DELIMITER $$
-CREATE TRIGGER `trAfterPostLikeInsert` AFTER INSERT ON `user_post_like` FOR EACH ROW BEGIN
-    DECLARE likes INT DEFAULT 0$$
-DELIMITER ;
+
+DROP TABLE IF EXISTS `user_thread_like`;
+CREATE TABLE `user_thread_like` (
+  `user_id` int NOT NULL,
+  `thread_id` int NOT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Indexes for dumped tables
@@ -461,6 +495,7 @@ DELIMITER ;
 -- Indexes for table `chats`
 --
 ALTER TABLE `chats`
+  ADD PRIMARY KEY (`chat_id`),
   ADD KEY `sender_id` (`sender_id`),
   ADD KEY `receiver_id` (`receiver_id`);
 
@@ -490,6 +525,14 @@ ALTER TABLE `posts`
 ALTER TABLE `post_hashtag`
   ADD PRIMARY KEY (`post_id`,`hashtag_id`),
   ADD KEY `hashtag_id` (`hashtag_id`);
+
+--
+-- Indexes for table `threads`
+--
+ALTER TABLE `threads`
+  ADD PRIMARY KEY (`thread_id`),
+  ADD KEY `idx_threads_user` (`user_id`),
+  ADD KEY `idx_threads_parent` (`parent_thread_id`);
 
 --
 -- Indexes for table `users`
@@ -530,8 +573,21 @@ ALTER TABLE `user_post_like`
   ADD KEY `post_id` (`post_id`);
 
 --
+-- Indexes for table `user_thread_like`
+--
+ALTER TABLE `user_thread_like`
+  ADD PRIMARY KEY (`user_id`,`thread_id`),
+  ADD KEY `fk_thread_like_thread` (`thread_id`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
+
+--
+-- AUTO_INCREMENT for table `chats`
+--
+ALTER TABLE `chats`
+  MODIFY `chat_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `images`
@@ -543,19 +599,25 @@ ALTER TABLE `images`
 -- AUTO_INCREMENT for table `posts`
 --
 ALTER TABLE `posts`
-  MODIFY `post_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `post_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+
+--
+-- AUTO_INCREMENT for table `threads`
+--
+ALTER TABLE `threads`
+  MODIFY `thread_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `user_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
 -- AUTO_INCREMENT for table `user_follow`
 --
 ALTER TABLE `user_follow`
-  MODIFY `user_follow_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `user_follow_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
 -- AUTO_INCREMENT for table `user_post_comment`
@@ -594,6 +656,13 @@ ALTER TABLE `post_hashtag`
   ADD CONSTRAINT `post_hashtag_ibfk_2` FOREIGN KEY (`hashtag_id`) REFERENCES `hashtags` (`hashtag_id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
+-- Constraints for table `threads`
+--
+ALTER TABLE `threads`
+  ADD CONSTRAINT `fk_threads_parent` FOREIGN KEY (`parent_thread_id`) REFERENCES `threads` (`thread_id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_threads_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
+
+--
 -- Constraints for table `user_comment_like`
 --
 ALTER TABLE `user_comment_like`
@@ -620,6 +689,13 @@ ALTER TABLE `user_post_comment`
 ALTER TABLE `user_post_like`
   ADD CONSTRAINT `user_post_like_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `user_post_like_ibfk_2` FOREIGN KEY (`post_id`) REFERENCES `posts` (`post_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `user_thread_like`
+--
+ALTER TABLE `user_thread_like`
+  ADD CONSTRAINT `fk_thread_like_thread` FOREIGN KEY (`thread_id`) REFERENCES `threads` (`thread_id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_thread_like_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

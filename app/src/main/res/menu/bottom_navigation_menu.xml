@@ -7,19 +7,19 @@
         android:title="Posts" />
 
     <item
-        android:id="@+id/nav_search"
-        android:icon="@drawable/outline_feature_search_24"
-        android:title="Search" />
-
-    <item
-        android:id="@+id/nav_create"
-        android:icon="@drawable/outline_add_24"
-        android:title="Post" />
+        android:id="@+id/nav_threads"
+        android:icon="@drawable/outline_auto_awesome_motion_24"
+        android:title="Threads" />
 
     <item
         android:id="@+id/nav_chat"
         android:icon="@drawable/outline_chat_24"
         android:title="Chat" />
+
+    <item
+        android:id="@+id/nav_search"
+        android:icon="@drawable/outline_feature_search_24"
+        android:title="Search" />
 
     <item
         android:id="@+id/nav_profile"

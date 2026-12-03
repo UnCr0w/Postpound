@@ -71,14 +71,26 @@ class RegisterActivity : AppCompatActivity() {
                     val obj = JSONObject(response)
                     if (obj.getString("result").lowercase() == "success") {
                         val id = obj.getInt("user_id")
-                        val email = binding.txtInputEmail.text.toString()
-                        val username = binding.txtInputUsername.text.toString()
+                        val user_email = binding.txtInputEmail.text.toString()
+                        val user_name = binding.txtInputUsername.text.toString()
                         val dob = formatDateForMySql(binding.txtInputBD.text.toString())
                         val profile_pic = binding.txtInputProfilePicture.text.toString()
-                        val password = binding.txtInputPassword.text.toString()
+                        val pw = binding.txtInputPassword.text.toString()
 
-                        account = ClassUsers(id, username, email, dob, password, "", 0, 0, profile_pic)
-                        val intent = Intent(this, MainActivity::class.java)
+                        account = ClassUsers(
+                            id,
+                            user_name,
+                            user_email,
+                            dob,
+                            pw,
+                            "",
+                            0,
+                            0,
+                            profile_pic,
+                            "",
+                            "")
+                        val intent = Intent (this, MainActivity::class.java)
+
                         intent.putExtra(MainActivity.ACCOUNT, account)
                         startActivity(intent)
                         finish()
@@ -92,6 +104,7 @@ class RegisterActivity : AppCompatActivity() {
                     Toast.makeText(this, "Can not connect to API", Toast.LENGTH_SHORT).show()
                 }
             ) {
+
                 override fun getParams(): MutableMap<String, String> {
                     val mysqlDob = binding.txtInputBD.tag?.toString()
                         ?: formatDateForMySql(binding.txtInputBD.text.toString())
