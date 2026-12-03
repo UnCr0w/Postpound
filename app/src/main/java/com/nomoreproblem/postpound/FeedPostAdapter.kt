@@ -71,6 +71,7 @@ class FeedPostAdapter(
         while(i < userLike!!.count()){
             if(userLike[i] == post.post_id){
                 //bikin heart nya merah how?
+                holder.binding.btnLike.setImageResource(com.nomoreproblem.postpound.R.drawable.baseline_favorite_24)
                 isLiked = true
             }
             i++
@@ -78,17 +79,8 @@ class FeedPostAdapter(
 
         holder.binding.imgAvatar.setOnClickListener {
             onUserClick(user)
-            //listener?.onUserClick(user)
-//            var homeFragment = HomeFragment()
-//            homeFragment.userProfile(user)
-
-//            val intent = Intent (
-//                holder.itemView.context,
-//                UserFragment::class.java)
-//            intent.putExtra(UserFragment.USER, user)
-//            holder.itemView.context.startActivity(intent)
-
         }
+
         holder.binding.btnLike.setOnClickListener {
             isLiked = !isLiked
             val isLikedValue: String
@@ -100,10 +92,12 @@ class FeedPostAdapter(
                 post.likes += 1
                 isLikedValue = "1"
                 url = "http://20.189.120.53/postpound/insert_post_likes.php"
+                holder.binding.btnLike.setImageResource(com.nomoreproblem.postpound.R.drawable.baseline_favorite_24)
             } else {
                 post.likes -= 1
                 isLikedValue = "0"
                 url = "http://20.189.120.53/postpound/delete_post_likes.php"
+                holder.binding.btnLike.setImageResource(com.nomoreproblem.postpound.R.drawable.baseline_favorite_border_24)
             }
 
             holder.binding.txtLikeCount.text = "${post.likes} likes"

@@ -12,7 +12,7 @@ try {
 
 if (isset($_POST["account_id"])) {
     $account_id = $_POST["account_id"];
-    
+
     $c->set_charset("UTF8");
     $sql = "SELECT * from posts p 
         order by 
@@ -24,29 +24,41 @@ if (isset($_POST["account_id"])) {
                 ) then 0 
                 else 1 
                 end, 
-            p.updated_at desc;
-        ";
+            p.updated_at desc;";
 
     $stmt = $c->prepare($sql);
     $stmt->bind_param("i", $account_id);
-    $stmt->execute();
-    $result = $stmt->get_result();
 
-    $array = array();
-    if ($result->num_rows > 0) {
-        while ($row = $result->fetch_assoc()) {
-            //Because MYSQL reads every column of database as string we need to change em to int or bool
-            $row["post_id"] = (int) $row["post_id"];
-            $row["user_id"] = (int) $row["user_id"];
-            $row["likes"] = (int) $row["likes"];
-            //$row["isLiked"] = (bool) $row["isLiked"];
-            $array[] = $row;
-        }
-        echo json_encode(array("result" => "SUCCESS", "data" => $array));
-    } else {
-        echo json_encode(array("result" => "ERROR", "message" => "No data found"));
-    }
+} else if (isset($_POST["user_id"])) {
+    $user_id = $_POST["user_id"];
+    $c->set_charset("UTF8");
+    $sql = "SELECT * from posts p 
+        where p.user_id = ?
+        order by p.updated_at desc;";
+    $stmt = $c->prepare($sql);
+    $stmt->bind_param("i", $user_id);
 } else {
     echo json_encode(array("result" => "ERROR", "message" => "No data found"));
 }
+
+$stmt->execute();
+$result = $stmt->get_result();
+
+$array = array();
+if ($result->num_rows > 0) {
+    while ($row = $result->fetch_assoc()) {
+        //Because MYSQL reads every column of database as string we need to change em to int or bool
+        $row["post_id"] = (int) $row["post_id"];
+        $row["user_id"] = (int) $row["user_id"];
+        $row["likes"] = (int) $row["likes"];
+        //$row["isLiked"] = (bool) $row["isLiked"];
+        $array[] = $row;
+    }
+    echo json_encode(array("result" => "SUCCESS", "data" => $array));
+} else {
+    echo json_encode(array("result" => "ERROR", "message" => "No data found"));
+}
+
+$stmt->close();
+$c->close();
 ?>

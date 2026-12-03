@@ -77,7 +77,6 @@ class ProfileFragment : Fragment() {
 
         binding.editEmail.setText(account?.email)
         binding.editFullname.setText(account?.username)
-        binding.editPassword.setText(account?.password)
 
         if (selectedAvatarUrl.isNotEmpty()) {
             Picasso.get()

@@ -2,17 +2,28 @@ package com.nomoreproblem.postpound
 
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.core.os.BundleCompat
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.android.volley.Request
+import com.android.volley.Response
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import com.nomoreproblem.postpound.MainActivity.Companion.ACCOUNT
 import com.nomoreproblem.postpound.MainActivity.Companion.account
 import com.nomoreproblem.postpound.databinding.FragmentProfileBinding
 import com.nomoreproblem.postpound.databinding.FragmentUserBinding
 import com.squareup.picasso.Picasso
+import org.json.JSONObject
+import java.lang.Runnable
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -32,6 +43,8 @@ class UserFragment : Fragment() {
 
     private lateinit var binding: FragmentUserBinding
     private lateinit var userAdapter: UserProfileAdapter
+    private val samplePosts = ArrayList<ClassFeedPost>()
+    private val userFollow = ArrayList<Int>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,6 +73,20 @@ class UserFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        var isFollowed : Boolean = false
+
+        fetchPosts()
+        fetchUserFollow {
+            var i: Int = 0
+            while(i < userFollow.count()){
+                if(user_account?.user_id == userFollow[i]){
+                    isFollowed = true;
+                    binding.btnFollow.setText("Followed")
+                }
+                i++
+            }
+        }
+
         binding.txtUsername.setText(user_account?.username)
         binding.txtFollowers.setText(user_account?.followers.toString())
         binding.txtFollowing.setText(user_account?.following.toString())
@@ -71,12 +98,151 @@ class UserFragment : Fragment() {
             .centerCrop()
             .into(binding.imgProfilePicture)
 
-//
-//        userAdapter = UserProfileAdapter()
-//        binding.rvPosts.layoutManager = LinearLayoutManager(activity)
-//        binding.rvPosts.setHasFixedSize(true)
-//        binding.rvPosts.adapter = userAdapter
+        binding.btnFollow.setOnClickListener {
+            isFollowed = !isFollowed
+
+            val q = Volley.newRequestQueue(requireContext())
+            var url = "";
+
+            if (isFollowed) {
+                user_account?.followers += 1
+                url = "http://20.189.120.53/postpound/insert_user_follow.php"
+                binding.btnFollow.setText("Followed")
+            } else {
+                user_account?.followers -= 1
+                url = "http://20.189.120.53/postpound/delete_user_follow.php"
+                binding.btnFollow.setText("Follow")
+            }
+
+            binding.txtFollowers.setText(user_account?.followers.toString())
+            val stringRequest = object : StringRequest(
+                Request.Method.POST,
+                url,
+                Response.Listener {
+                    Log.d("cekparams", it)
+                },
+                Response.ErrorListener {
+                    Log.d("cekparams", it.message.toString())
+                }
+            ) {
+                override fun getParams() = hashMapOf(
+                    "follower_id" to MainActivity.account?.user_id.toString(),
+                    "followee_id" to user_account?.user_id.toString()
+                )
+            }
+            q.add(stringRequest)
+        }
+
+
+        userAdapter = UserProfileAdapter(samplePosts)
+        {
+            user ->
+        }
+        binding.rvPosts.layoutManager = GridLayoutManager(
+            requireContext(),
+            2
+        )
+        binding.rvPosts.setHasFixedSize(true)
+        binding.rvPosts.adapter = userAdapter
     }
+
+    override fun onResume() {
+        super.onResume()
+        fetchPosts()
+        fetchUserFollow{}
+    }
+
+    private fun fetchPosts() {
+        val url = "http://20.189.120.53/postpound/get_post.php"
+        val queue = Volley.newRequestQueue(requireContext())
+
+        val stringRequest = object : StringRequest(
+            Request.Method.POST,
+            url,
+            { response ->
+                try {
+                    val jsonObject = JSONObject(response)
+                    if (jsonObject.getString("result").lowercase() == "success") {
+                        val dataArray = jsonObject.getJSONArray("data").toString()
+                        val gson = Gson()
+                        val listType = object : TypeToken<ArrayList<ClassFeedPost>>() {}.type
+                        val fetchedPosts: ArrayList<ClassFeedPost> = gson.fromJson(dataArray, listType)
+
+                        samplePosts.clear()
+                        samplePosts.addAll(fetchedPosts)
+                        userAdapter.notifyDataSetChanged()
+                    } else {
+                        val msg = jsonObject.optString("message", "No posts found")
+                        Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+                    }
+                } catch (e: Exception) {
+                    Log.e("POSTPOUND_JSON", "Parse error: ${e.message}")
+                }
+            },
+            { error ->
+                Log.e("POSTPOUND_VOLLEY", "Volley error: ${error.message}")
+                Toast.makeText(requireContext(), "Failed to connect to server", Toast.LENGTH_SHORT).show()
+            }
+        ) {
+            override fun getParams() = hashMapOf(
+                "user_id" to user_account?.user_id.toString()
+            )
+        }
+        queue.add(stringRequest)
+    }
+
+    private fun fetchUserFollow(onFinished: () -> Unit) {
+        val url = "http://20.189.120.53/postpound/get_user_follow.php"
+        val queue = Volley.newRequestQueue(requireContext())
+
+        val stringRequest = object : StringRequest(
+            Request.Method.POST,
+            url,
+            { response ->
+                try {
+                    val jsonObject = JSONObject(response)
+                    if (jsonObject.getString("result").lowercase() == "success") {
+                        val dataArray = jsonObject.getJSONArray("data").toString()
+                        val gson = Gson()
+                        val listType = object : TypeToken<ArrayList<Int>>() {}.type
+                        val fetchUserFollow: ArrayList<Int> = gson.fromJson(dataArray, listType)
+
+                        userFollow.clear()
+                        userFollow.addAll(fetchUserFollow)
+
+                    } else {
+                        val msg = jsonObject.optString("message", "No user follow found")
+                        Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+                    }
+                } catch (e: Exception) {
+                    Log.e("POSTPOUND_JSON", "Parse error: ${e.message}")
+                    Toast.makeText(requireContext(), "Found Error", Toast.LENGTH_SHORT).show()
+                }
+                onFinished()
+            },
+            { error ->
+                Log.e("POSTPOUND_VOLLEY", "Volley error: ${error.message}")
+                Toast.makeText(requireContext(), "Failed to connect to server", Toast.LENGTH_SHORT).show()
+                onFinished()
+            }
+        ) {
+            override fun getParams() = hashMapOf(
+                "user_id" to MainActivity.account?.user_id.toString()
+            )
+        }
+        queue.add(stringRequest)
+    }
+
+//    public fun onUserClick(user: ClassUsers?){
+//        var detailUser = UserFragment.newInstance(user)
+//
+//        requireActivity().supportFragmentManager.beginTransaction().apply {
+//            add(R.id.fragmentContainer, detailUser)
+//            addToBackStack(null)
+//            commit()
+//        }
+//
+//    }
 
     companion object {
         /**
