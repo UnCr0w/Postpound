@@ -1,14 +1,14 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
 
-$conn = new mysqli("localhost", "root", "", "postpound_db");
+$conn = new mysqli("localhost", "user", "12345679", "postpound_db");
 if ($conn->connect_error) {
     echo json_encode(["result" => "ERROR", "message" => "Database connection failed"]);
     exit;
 }
 $conn->set_charset("utf8mb4");
 
-$sql = "SELECT 
+$sql = "SELECT
             t.thread_id,
             t.user_id,
             t.parent_thread_id,
@@ -20,8 +20,9 @@ $sql = "SELECT
             (SELECT COUNT(*) FROM threads r WHERE r.parent_thread_id = t.thread_id) AS reply_count
         FROM threads t
         JOIN users u ON t.user_id = u.user_id
-        WHERE t.parent_thread_id IS NULL
-        ORDER BY t.created_at DESC";
+        ORDER BY IFNULL(t.parent_thread_id, t.thread_id) DESC,
+        t.parent_thread_id IS NOT NULL ASC,
+        t.created_at ASC";
 
 $result = $conn->query($sql);
 

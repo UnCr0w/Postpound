@@ -1,7 +1,7 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
 
-$conn = new mysqli("localhost", "root", "", "postpound_db");
+$conn = new mysqli("localhost", "user", "12345679", "postpound_db");
 if ($conn->connect_error) {
     echo json_encode(["result" => "ERROR", "message" => "Database connection failed"]);
     exit;
