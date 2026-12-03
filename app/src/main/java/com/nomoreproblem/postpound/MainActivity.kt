@@ -30,9 +30,9 @@ class MainActivity : AppCompatActivity() {
     fun readThemePrefs(): Int {
         val sharedFile = THEME_PREFS
 
-        val shared: SharedPreferences = getSharedPreferences(sharedFile, Context.MODE_PRIVATE )
+        val shared: SharedPreferences = getSharedPreferences(sharedFile, Context.MODE_PRIVATE)
 
-        return shared.getInt(MainActivity.THEME_PREFS,AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
+        return shared.getInt(MainActivity.THEME_PREFS, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,20 +45,21 @@ class MainActivity : AppCompatActivity() {
             BundleCompat.getSerializable(it, ACCOUNT, ClassUsers::class.java)
         }
 
-        if(account == null){
-            val intent = Intent (this, LoginActivity::class.java)
+        if (account == null) {
+            val intent = Intent(this, LoginActivity::class.java)
             startActivity(intent)
             finish()
         }
 
+        fragments.clear()
         fragments.add(HomeFragment())
-        fragments.add(SearchFragment())
-        fragments.add(CreatePostFragment())
+        fragments.add(ThreadsFragment())
         fragments.add(ChatFragment())
+        fragments.add(SearchFragment())
         fragments.add(ProfileFragment())
 
-        binding.viewPager.adapter = ViewPagerAdapter(this, fragments);
-        // 1. Update bottom nav icon when swiping ViewPager2
+        binding.viewPager.adapter = ViewPagerAdapter(this, fragments)
+
         binding.viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 binding.bottomNavigationView.selectedItemId =
@@ -66,22 +67,23 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
-        // 2. Switch ViewPager2 page when tapping a bottom nav item
         binding.bottomNavigationView.setOnItemSelectedListener {
             binding.viewPager.currentItem = when (it.itemId) {
                 R.id.nav_posts -> 0
-                R.id.nav_search -> 1
-                R.id.nav_create -> 2
-                R.id.nav_chat -> 3
+                R.id.nav_threads -> 1
+                R.id.nav_chat -> 2
+                R.id.nav_search -> 3
                 R.id.nav_profile -> 4
                 else -> 0
             }
             true
         }
+
     }
+
     fun navigateToFeed() {
         binding.viewPager.currentItem = 0
     }
-
 }
+
 
