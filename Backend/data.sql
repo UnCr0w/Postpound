@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 01, 2026 at 08:14 AM
+-- Generation Time: Dec 03, 2026 at 10:23 AM
 -- Server version: 8.0.46-0ubuntu0.24.04.5
 -- PHP Version: 8.3.6
 
@@ -152,7 +152,13 @@ INSERT INTO `posts` (`post_id`, `user_id`, `caption`, `location`, `image_url`, `
 (12, 2, 'Reading books and drinking tea 📚', 'Seoul, South Korea', 'https://picsum.photos/id/24/800/600', 2, '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
 (13, 4, 'City lights at night 🌃', 'Tokyo, Japan', 'https://picsum.photos/id/1031/800/600', 2, '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
 (14, 6, 'Fresh flowers make everything better 🌸', 'Amsterdam, Netherlands', 'https://picsum.photos/id/152/800/600', 2, '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
-(15, 3, 'Keep moving forward! 🚀', NULL, 'https://picsum.photos/id/180/800/600', 3, '2026-11-27 09:00:07', '2026-11-27 09:00:07');
+(15, 3, 'Keep moving forward! 🚀', NULL, 'https://picsum.photos/id/180/800/600', 3, '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
+(16, 1, 'Testing new post!', 'Surabaya, Indonesia', 'https://picsum.photos/id/1025/800/600', 1, '2026-12-02 06:48:09', '2026-12-02 06:48:09'),
+(17, 27, 'Gracious Creature around the world!', '', 'http://picsum.photos/id/1024/800/600', 0, '2026-12-02 07:28:09', '2026-12-02 07:28:09'),
+(18, 27, 'Beautiful Skies', '', 'https://picsum.photos/id/1022/800/600', 0, '2026-12-02 08:07:22', '2026-12-02 08:07:22'),
+(19, 27, 'Putting Dog Up for adoption!', 'Paris, France', 'https://picsum.photos/id/237/800/600', 0, '2026-12-02 08:10:52', '2026-12-02 08:10:52'),
+(20, 27, 'Aye Nice View', '', 'https://picsum.photos/id/29/800/600', 2, '2026-12-02 08:44:26', '2026-12-02 08:44:26'),
+(21, 28, 'Me When :)', 'Colombia', 'https://picsum.photos/id/1005/800/600', 1, '2026-12-02 08:55:40', '2026-12-02 08:55:40');
 
 -- --------------------------------------------------------
 
@@ -218,7 +224,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`user_id`, `username`, `email`, `date_of_birth`, `password`, `bio`, `followers`, `following`, `profile_picture`, `created_at`, `updated_at`) VALUES
-(1, 'john_doe', 'john@example.com', '1995-04-12', 'c2713b62c903791bdefc5a6a99df04d4330de491bbc7a0ca6a5007337e4a6028', 'Photographer and traveler 📸', 6, 3, 'https://i.pravatar.cc/300?img=11', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
+(1, 'john_doe', 'john@example.com', '1995-04-12', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'Photographer and traveler 📸', 7, 3, 'https://i.pravatar.cc/300?img=11', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
 (2, 'jane_smith', 'jane@example.com', '1998-08-23', 'b3b4d0e5e7bfbfa63b26f064da9113904613b4ac71bb3ec74d25bcbdc8ae652a', 'Coffee lover ☕', 4, 2, 'https://i.pravatar.cc/300?img=12', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
 (3, 'alex_dev', 'alex@example.com', '1996-02-15', 'd55deb0fe15b2a2ca808018a499331b6c0d5cc93e3e5f456738f9accb54ecd04', 'Full-stack developer 💻', 4, 2, 'https://i.pravatar.cc/300?img=13', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
 (4, 'sarah_lee', 'sarah@example.com', '1997-11-05', '3a50cb6405891ad6808f7b102a6c33679ad02c0cb8eb6382235db77f806de4dc', 'Exploring the world 🌎', 2, 2, 'https://i.pravatar.cc/300?img=14', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
@@ -227,7 +233,11 @@ INSERT INTO `users` (`user_id`, `username`, `email`, `date_of_birth`, `password`
 (7, 'david_fit', 'david@example.com', '1993-09-14', '90ef5f968bb91c69eef628107466439fe348b7c9f5c2ea0c7a083d90d95200de', 'Fitness enthusiast 💪', 1, 2, 'https://i.pravatar.cc/300?img=17', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
 (8, 'lisa_food', 'lisa@example.com', '2000-01-08', 'e3c11959f40a72e23fbfed83d864d5d2587e4e2ab9041257fe86ac5daa313dfd', 'Food is my love language 🍕', 0, 2, 'https://i.pravatar.cc/300?img=18', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
 (9, 'ryan_music', 'ryan@example.com', '1995-12-21', 'b99885d56f818616ccdf5090a2bd843cb4cbd60132bb37bfbe72912ccfd81acb', 'Music producer 🎵', 0, 2, 'https://i.pravatar.cc/300?img=19', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
-(10, 'olivia_nature', 'olivia@example.com', '1998-07-30', 'fd1ec6bd5ed445c70f66fd76a1ca67b81fade50e55114cdb9da7a77d041e6d6e', 'Nature enthusiast 🌿', 0, 3, 'https://i.pravatar.cc/300?img=20', '2026-11-27 09:00:07', '2026-11-27 09:00:07');
+(10, 'olivia_nature', 'olivia@example.com', '1998-07-30', 'fd1ec6bd5ed445c70f66fd76a1ca67b81fade50e55114cdb9da7a77d041e6d6e', 'Nature enthusiast 🌿', 0, 3, 'https://i.pravatar.cc/300?img=20', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
+(11, 'may', 'may@gmail.com', '2005-05-05', 'ee4d988c65de860fabbfbcd27f73d50bbebe3fba37fe419284f4811389c30bdc', NULL, 0, 1, 'https', '2026-12-02 02:08:01', '2026-12-02 02:08:01'),
+(27, 'finn', 'ady@gmail.com', '2013-05-06', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'lol', '2026-12-02 03:18:46', '2026-12-02 03:18:46'),
+(28, 'Jun', 'TriMegistus@gmail.com', '2009-08-07', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'https://picsum.photos/id/91/200/200', '2026-12-02 08:52:19', '2026-12-02 08:52:19'),
+(29, 'test', 'test@test', '2026-12-01', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'http', '2026-12-02 13:12:53', '2026-12-02 13:12:53');
 
 -- --------------------------------------------------------
 
@@ -327,7 +337,8 @@ INSERT INTO `user_follow` (`user_follow_id`, `follower_id`, `followee_id`) VALUE
 (19, 9, 7),
 (20, 10, 1),
 (21, 10, 5),
-(22, 10, 6);
+(22, 10, 6),
+(26, 11, 1);
 
 --
 -- Triggers `user_follow`
@@ -439,7 +450,11 @@ INSERT INTO `user_post_like` (`user_id`, `post_id`) VALUES
 (6, 14),
 (1, 15),
 (2, 15),
-(4, 15);
+(4, 15),
+(11, 16),
+(11, 20),
+(27, 20),
+(11, 21);
 
 --
 -- Triggers `user_post_like`
@@ -543,19 +558,19 @@ ALTER TABLE `images`
 -- AUTO_INCREMENT for table `posts`
 --
 ALTER TABLE `posts`
-  MODIFY `post_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `post_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `user_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
 --
 -- AUTO_INCREMENT for table `user_follow`
 --
 ALTER TABLE `user_follow`
-  MODIFY `user_follow_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `user_follow_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT for table `user_post_comment`

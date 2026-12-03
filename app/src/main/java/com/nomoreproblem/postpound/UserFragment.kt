@@ -55,6 +55,7 @@ class UserFragment : Fragment() {
                     ClassUsers::class.java
                 ) as ClassUsers
 
+
                 userLike = requireArguments().getSerializable(
                     USERLIKES,
                     ArrayList::class.java
@@ -248,9 +249,9 @@ class UserFragment : Fragment() {
         chosenPost: ClassFeedPost?,
         position: Int,
         userLike: ArrayList<Int>?){
-        var detailPost = UserPostFragment.newInstance(userPost, chosenPost, position, userLike)
+        var detailPost = UserPostFragment.newInstance(userAccount, userPost, chosenPost, position, userLike)
         requireActivity().supportFragmentManager.beginTransaction().apply {
-            replace(R.id.viewPager, detailPost)
+            add(R.id.fragmentContainer, detailPost)
             addToBackStack(null)
             commit()
         }
