@@ -56,7 +56,6 @@ class UserFragment : Fragment() {
                     ClassUsers::class.java
                 ) as ClassUsers
 
-
                 userLike = requireArguments().getSerializable(
                     USERLIKES,
                     ArrayList::class.java
@@ -142,18 +141,13 @@ class UserFragment : Fragment() {
         }
 
         binding.btnMessage.setOnClickListener {
-//            val isSentByMe = selectedChat.senderId == currentUserId
-//            val otherUserId = if (isSentByMe) selectedChat.receiverId else selectedChat.senderId
-//            val otherUserName = if (isSentByMe) selectedChat.receiverName else selectedChat.senderName
-//            val otherUserAvatar = if (isSentByMe) selectedChat.receiverAvatar else selectedChat.senderAvatar
-//
-//            val intent = Intent(requireContext(), ChatDetailActivity::class.java).apply {
-//                putExtra("CURRENT_USER_ID", userAccount?.user_id)
-//                putExtra("OTHER_USER_ID", otherUserId)
-//                putExtra("OTHER_USER_NAME", otherUserName)
-//                putExtra("OTHER_USER_AVATAR", otherUserAvatar)
-//            }
-//            startActivity(intent)
+            val intent = Intent(requireContext(), ChatDetailActivity::class.java).apply {
+                putExtra("CURRENT_USER_ID", MainActivity.account?.user_id)
+                putExtra("OTHER_USER_ID", userAccount?.user_id)
+                putExtra("OTHER_USER_NAME", userAccount?.username)
+                putExtra("OTHER_USER_AVATAR", userAccount?.profile_picture)
+            }
+            startActivity(intent)
         }
 
         userAdapter = UserProfileAdapter(samplePosts, userLike)

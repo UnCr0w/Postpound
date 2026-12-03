@@ -11,8 +11,10 @@ import com.android.volley.toolbox.Volley
 import com.nomoreproblem.postpound.databinding.ItemThreadsBinding
 import com.squareup.picasso.Picasso
 
-class ThreadAdapter(private val threads: ArrayList<ClassThreads>) :
-    RecyclerView.Adapter<ThreadAdapter.ThreadViewHolder>() {
+class ThreadAdapter(
+    private val threads: ArrayList<ClassThreads>,
+    private val onThreadClick: (ClassThreads) -> Unit
+) : RecyclerView.Adapter<ThreadAdapter.ThreadViewHolder>() {
 
     class ThreadViewHolder(val binding: ItemThreadsBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -34,6 +36,18 @@ class ThreadAdapter(private val threads: ArrayList<ClassThreads>) :
         holder.binding.tvThreadContent.text = thread.content
         holder.binding.txtThreadLikes.text = thread.like_count.toString()
         holder.binding.txtThreadReplies.text = thread.reply_count.toString()
+
+        // Indent replies so they sit nested under the main post
+        if (thread.parent_thread_id != null) {
+            holder.itemView.setPadding(80, 16, 16, 16)
+        } else {
+            holder.itemView.setPadding(16, 16, 16, 16)
+        }
+
+        // Open ReplyActivity when a thread is tapped
+        holder.itemView.setOnClickListener {
+            onThreadClick(thread)
+        }
 
         if (!thread.profile_picture.isNullOrEmpty()) {
             Picasso.get()

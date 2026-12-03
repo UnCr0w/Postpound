@@ -53,7 +53,7 @@ class SearchFragment : Fragment() {
         fetchUserLike()
 
         userAdapter = UserPreviewAdapter(
-            userPostList,
+            userList,
         ) { user ->
             onUserClick(user)
         }

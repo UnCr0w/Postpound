@@ -36,6 +36,9 @@
             android:name=".ChatDetailActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ReplyActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

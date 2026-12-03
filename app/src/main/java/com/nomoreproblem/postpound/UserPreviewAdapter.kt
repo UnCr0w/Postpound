@@ -38,7 +38,7 @@ class UserPreviewAdapter(
         holder.binding.userName.setText(user.username)
         holder.binding.latestMessage.setText(user.bio)
 
-        holder.binding.profile.setOnClickListener {
+        holder.binding.cardChat.setOnClickListener {
             onUserClick(user)
         }
     }
