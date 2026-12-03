@@ -6,7 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.core.os.bundleOf
+import androidx.core.os.BundleCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.android.volley.Request
@@ -25,6 +25,15 @@ class HomeFragment : Fragment() {
     private val samplePosts = ArrayList<ClassFeedPost>()
     private val sampleUsers = ArrayList<ClassUsers>()
     private val userLike = ArrayList<Int>()
+    private var account: ClassUsers? = null
+
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        account = arguments?.let {
+            BundleCompat.getSerializable(it, MainActivity.ACCOUNT, ClassUsers::class.java)
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -101,7 +110,6 @@ class HomeFragment : Fragment() {
 //        val url = "http://10.0.2.2/postpound/get_post.php"
         val url = "http://20.189.120.53/postpound/get_post.php"
         val queue = Volley.newRequestQueue(requireContext())
-
         val stringRequest = object : StringRequest(
             Request.Method.POST,
             url,
@@ -176,7 +184,7 @@ class HomeFragment : Fragment() {
     queue.add(stringRequest)
     }
 
-    public fun onUserClick(user: ClassUsers?){
+    public fun onUserClick(user: ClassUsers?) {
         var detailUser = UserFragment.newInstance(user, userLike)
 
         requireActivity().supportFragmentManager.beginTransaction().apply {
@@ -184,6 +192,15 @@ class HomeFragment : Fragment() {
             addToBackStack(null)
             commit()
         }
+    }
 
+    companion object {
+        fun newInstance(account: ClassUsers?): HomeFragment {
+            return HomeFragment().apply {
+                arguments = Bundle().apply {
+                    putSerializable(MainActivity.ACCOUNT, account)
+                }
+            }
+        }
     }
 }

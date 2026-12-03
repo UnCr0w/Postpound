@@ -33,7 +33,7 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".item_post_grid"
+            android:name=".ChatDetailActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

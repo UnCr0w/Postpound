@@ -16,7 +16,7 @@ if ($username != "") {
     $username = "%" . $username . "%";
     $c->set_charset("UTF8");
     $sql = "SELECT * from users where users.username like ?;";
-    
+
     $stmt = $c->prepare($sql);
     $stmt->bind_param("s", $username);
 
@@ -26,12 +26,12 @@ if ($username != "") {
 
     $stmt = $c->prepare($sql);
     $stmt->bind_param("i", $account_id);
-    
+
 } else if ($account_id == -1) {
     $c->set_charset("UTF8");
     $sql = "SELECT * from users;";
     $stmt = $c->prepare($sql);
-    
+
 } else {
     echo json_encode(array("result" => "ERROR", "message" => "No data found"));
 }
@@ -47,6 +47,9 @@ if ($result->num_rows > 0) {
         $row["following"] = (int) $row["following"];
         $array[] = $row;
     }
+    echo json_encode(array("result" => "SUCCESS", "data" => $array));
+} else if (isset($_POST["username"])) {
+    $array = array();
     echo json_encode(array("result" => "SUCCESS", "data" => $array));
 } else {
     echo json_encode(array("result" => "ERROR", "message" => "No searched user found"));

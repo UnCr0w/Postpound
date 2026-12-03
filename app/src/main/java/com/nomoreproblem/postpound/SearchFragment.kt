@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.os.BundleCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.android.volley.Request
@@ -23,9 +24,18 @@ class SearchFragment : Fragment() {
     private val userPostList = ArrayList<ClassUsers>()
     private val postList = ArrayList<ClassFeedPost>()
     private val postLike = ArrayList<Int>()
+    private var account: ClassUsers? = null
 
     //private lateini var userAdapter: ..
     private lateinit var postAdapter: FeedPostAdapter
+
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        account = arguments?.let {
+            BundleCompat.getSerializable(it, MainActivity.ACCOUNT, ClassUsers::class.java)
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -314,4 +324,14 @@ class SearchFragment : Fragment() {
 //        }
 //
 //    }
+    companion object {
+        fun newInstance(account: ClassUsers?): SearchFragment {
+            return SearchFragment().apply {
+                arguments = Bundle().apply {
+                    putSerializable(MainActivity.ACCOUNT, account)
+                }
+            }
+        }
+    }
+
 }
