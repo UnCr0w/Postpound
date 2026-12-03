@@ -1,0 +1,54 @@
+<?php
+header('Content-Type: application/json; charset=utf-8');
+
+$conn = new mysqli("localhost", "root", "", "postpound_db");
+if ($conn->connect_error) {
+    echo json_encode(["result" => "ERROR", "message" => "Database connection failed"]);
+    exit;
+}
+$conn->set_charset("utf8mb4");
+
+$sql = "SELECT 
+            t.thread_id,
+            t.user_id,
+            t.parent_thread_id,
+            t.content,
+            t.created_at,
+            u.username,
+            u.profile_picture,
+            t.likes AS like_count,
+            (SELECT COUNT(*) FROM threads r WHERE r.parent_thread_id = t.thread_id) AS reply_count
+        FROM threads t
+        JOIN users u ON t.user_id = u.user_id
+        WHERE t.parent_thread_id IS NULL
+        ORDER BY t.created_at DESC";
+
+$result = $conn->query($sql);
+
+if ($result) {
+    $data = [];
+    while ($row = $result->fetch_assoc()) {
+        $parent_id = null;
+        if ($row["parent_thread_id"] !== null) {
+            $parent_id = (int)$row["parent_thread_id"];
+        }
+
+        $data[] = [
+            "thread_id" => (int)$row["thread_id"],
+            "user_id" => (int)$row["user_id"],
+            "parent_thread_id" => $parent_id,
+            "content" => $row["content"],
+            "created_at" => $row["created_at"],
+            "username" => $row["username"],
+            "profile_picture" => $row["profile_picture"],
+            "like_count" => (int)$row["like_count"],
+            "reply_count" => (int)$row["reply_count"]
+        ];
+    }
+    echo json_encode(["result" => "SUCCESS", "data" => $data]);
+} else {
+    echo json_encode(["result" => "ERROR", "message" => $conn->error]);
+}
+
+$conn->close();
+?>
