@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.app.OnUserLeaveHintProvider
 import androidx.core.os.BundleCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -26,7 +27,7 @@ class SearchFragment : Fragment() {
     private val postLike = ArrayList<Int>()
     private var account: ClassUsers? = null
 
-    //private lateini var userAdapter: ..
+    private lateinit var userAdapter: UserPreviewAdapter
     private lateinit var postAdapter: FeedPostAdapter
 
 
@@ -51,6 +52,12 @@ class SearchFragment : Fragment() {
         fetchUsers()
         fetchUserLike()
 
+        userAdapter = UserPreviewAdapter(
+            userPostList,
+        ) { user ->
+            onUserClick(user)
+        }
+
         postAdapter = FeedPostAdapter(
             postList,
             userPostList,
@@ -59,33 +66,18 @@ class SearchFragment : Fragment() {
             onUserClick(user)
         }
 
+        binding.rvUsers.layoutManager = LinearLayoutManager(activity)
+        binding.rvUsers.setHasFixedSize(true)
+        binding.rvUsers.adapter = userAdapter
+
         binding.rvPosts.layoutManager = LinearLayoutManager(activity)
         binding.rvPosts.setHasFixedSize(true)
         binding.rvPosts.adapter = postAdapter
 
         binding.btnSearch.setOnClickListener {
-            //searchUsers()
+            searchUsers()
             searchPosts()
         }
-//        binding.rvSearchResults.layoutManager = LinearLayoutManager(requireContext())
-//        binding.rvSearchResults.adapter = postAdapter
-//
-//        binding.btnTabPosts.setOnClickListener {
-//            binding.txtSearchResult.text = "Enter a keyword above to search posts."
-//        }
-//
-//        binding.btnTabAccounts.setOnClickListener {
-//            binding.txtSearchResult.text = "Enter a keyword above to search users"
-//        }
-//
-//        binding.btnSearch.setOnClickListener {
-//            val query = binding.editSearch.text.toString().trim()
-//            if (query.isEmpty()) {
-//                binding.txtSearchResult.text = "Please type something to search."
-//            } else {
-//                searchPosts(query)
-//            }
-//        }
     }
 
     override fun onResume() {
@@ -112,7 +104,7 @@ class SearchFragment : Fragment() {
 
                         userList.clear()
                         userList.addAll(fetchedUsers)
-                        postAdapter.notifyDataSetChanged()
+                        userAdapter.notifyDataSetChanged()
                     } else {
                         val msg = jsonObject.optString("message", "No users found")
                         Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
@@ -128,7 +120,8 @@ class SearchFragment : Fragment() {
             }
         ) {
             override fun getParams() = hashMapOf(
-                "username" to binding.editSearch.text.toString().trim()
+                "username" to binding.editSearch.text.toString().trim(),
+                "account_id" to account?.user_id.toString()
             )
         }
         queue.add(stringRequest)
@@ -242,13 +235,13 @@ class SearchFragment : Fragment() {
             }
         ) {
             override fun getParams() = hashMapOf(
-                "user_id" to MainActivity.account?.user_id.toString()
+                "user_id" to account?.user_id.toString()
             )
         }
         queue.add(stringRequest)
     }
 
-    public fun onUserClick(user: ClassUsers?){
+    private fun onUserClick(user: ClassUsers?){
         var detailUser = UserFragment.newInstance(user, postLike)
 
         requireActivity().supportFragmentManager.beginTransaction().apply {
@@ -258,72 +251,6 @@ class SearchFragment : Fragment() {
         }
     }
 
-//    private fun searchPosts(query: String)  {
-//        binding.txtSearchResult.text = "Searching posts..."
-//        val url = "http://20.189.120.53/postpound/get_post.php"
-//        val queue = Volley.newRequestQueue(requireContext())
-//
-//        val request = object : StringRequest(
-//            Request.Method.POST,
-//            url,
-//            { response ->
-//                postList.clear()
-//                val json = JSONObject(response)
-//
-//                if (json.optString("result").lowercase() == "success") {
-//                    val dataArray = json.getJSONArray("data")
-//                    for (i in 0 until dataArray.length()) {
-//                        val item = dataArray.getJSONObject(i)
-//                        val caption = item.getString("caption")
-//                        val location = item.getString("location")
-//                        val user_id = item.getInt("user_id")
-//
-//                        if (caption.contains(query, ignoreCase = true) ||
-//                            location.contains(query, ignoreCase = true)
-//                        ) {
-//                            val post = ClassFeedPost(
-//                                item.getInt("post_id"),
-//                                user_id,
-//                                location,
-//                                item.getString("image_url"),
-//                                caption,
-//                                item.getInt("likes"),
-//                                item.getString("created_at"),
-//                                item.getString("updated_at")
-//                            )
-//                            postList.add(post)
-//                        }
-//                    }
-//                    postAdapter.notifyDataSetChanged()
-//                    binding.txtSearchResult.text = if (postList.isEmpty()) {
-//                        "No posts found for \"$query\"."
-//                    } else {
-//                        "Found ${postList.size} post(s):"
-//                    }
-//                } else {
-//                    postAdapter.notifyDataSetChanged()
-//                    binding.txtSearchResult.text = json.optString("message", "No data found")
-//                }
-//            },
-//            { error ->
-//                binding.txtSearchResult.text = "Network error: ${error.message}"
-//                Toast.makeText(requireContext(), "Failed to connect", Toast.LENGTH_SHORT).show()
-//            }
-//        ) {}
-//
-//        queue.add(request)
-//    }
-
-//    public fun onUserClick(user: ClassUsers?){
-//        var detailUser = UserFragment.newInstance(user)
-//
-//        requireActivity().supportFragmentManager.beginTransaction().apply {
-//            add(R.id.fragmentContainer, detailUser)
-//            addToBackStack(null)
-//            commit()
-//        }
-//
-//    }
     companion object {
         fun newInstance(account: ClassUsers?): SearchFragment {
             return SearchFragment().apply {

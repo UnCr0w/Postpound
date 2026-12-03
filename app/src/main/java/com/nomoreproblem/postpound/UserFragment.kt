@@ -1,5 +1,6 @@
 package com.nomoreproblem.postpound
 
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -140,6 +141,20 @@ class UserFragment : Fragment() {
             q.add(stringRequest)
         }
 
+        binding.btnMessage.setOnClickListener {
+//            val isSentByMe = selectedChat.senderId == currentUserId
+//            val otherUserId = if (isSentByMe) selectedChat.receiverId else selectedChat.senderId
+//            val otherUserName = if (isSentByMe) selectedChat.receiverName else selectedChat.senderName
+//            val otherUserAvatar = if (isSentByMe) selectedChat.receiverAvatar else selectedChat.senderAvatar
+//
+//            val intent = Intent(requireContext(), ChatDetailActivity::class.java).apply {
+//                putExtra("CURRENT_USER_ID", userAccount?.user_id)
+//                putExtra("OTHER_USER_ID", otherUserId)
+//                putExtra("OTHER_USER_NAME", otherUserName)
+//                putExtra("OTHER_USER_AVATAR", otherUserAvatar)
+//            }
+//            startActivity(intent)
+        }
 
         userAdapter = UserProfileAdapter(samplePosts, userLike)
         {

@@ -34,7 +34,7 @@ class ThreadsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val currentUser = (activity as? MainActivity)?.account
+        val currentUser = MainActivity.account
         binding.txtViewCurrentUsername.text = currentUser?.username ?: "User"
 
         threadAdapter = ThreadAdapter(threadList)

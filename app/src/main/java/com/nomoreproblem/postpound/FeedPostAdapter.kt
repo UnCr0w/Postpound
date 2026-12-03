@@ -71,7 +71,6 @@ class FeedPostAdapter(
         i = 0
         while(i < userLike!!.count()){
             if(userLike[i] == post.post_id){
-                //bikin heart nya merah how?
                 holder.binding.btnLike.setImageResource(com.nomoreproblem.postpound.R.drawable.baseline_favorite_24)
                 isLiked = true
             }
