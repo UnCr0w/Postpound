@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 03, 2026 at 10:23 AM
+-- Generation Time: Dec 03, 2026 at 01:43 PM
 -- Server version: 8.0.46-0ubuntu0.24.04.5
 -- PHP Version: 8.3.6
 
@@ -20,22 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Database: `postpound_db`
 --
-
--- --------------------------------------------------------
-
---
--- Table structure for table `chats`
---
-
-CREATE TABLE `chats` (
-  `chat_id` int NOT NULL,
-  `sender_id` int NOT NULL,
-  `receiver_id` int NOT NULL,
-  `message` text COLLATE utf8mb4_general_ci NOT NULL,
-  `sent_at` datetime DEFAULT CURRENT_TIMESTAMP,
-  `edited_at` datetime DEFAULT NULL,
-  `read_at` datetime DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE DATABASE IF NOT EXISTS `postpound_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE `postpound_db`;
 
 --
 -- Dumping data for table `chats`
@@ -45,7 +31,7 @@ INSERT INTO `chats` (`chat_id`, `sender_id`, `receiver_id`, `message`, `sent_at`
 (1, 1, 2, 'Hey Jane! How are you?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
 (2, 2, 1, 'Hey John! I am doing great. How about you?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
 (3, 1, 2, 'Doing well! Love your latest post.', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
-(4, 2, 1, 'Thank you so much! 😊', '2026-11-27 09:00:07', NULL, NULL),
+(4, 2, 1, 'Thank you so much! 😊', '2026-11-27 09:00:07', NULL, '2026-12-03 13:15:55'),
 (5, 1, 3, 'Hey Alex, are you working on a new project?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
 (6, 3, 1, 'Yes! Building something exciting.', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
 (7, 1, 3, 'That sounds awesome!', '2026-11-27 09:00:07', NULL, NULL),
@@ -54,18 +40,9 @@ INSERT INTO `chats` (`chat_id`, `sender_id`, `receiver_id`, `message`, `sent_at`
 (10, 3, 5, 'Hey Mike! Ready for the weekend?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
 (11, 5, 3, 'Absolutely! Planning a mountain trip.', '2026-11-27 09:00:07', NULL, NULL),
 (12, 6, 7, 'Hey David! How is your fitness journey?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
-(13, 7, 6, 'Going great! Staying consistent 💪', '2026-11-27 09:00:07', NULL, NULL);
-
--- --------------------------------------------------------
-
---
--- Table structure for table `hashtags`
---
-
-CREATE TABLE `hashtags` (
-  `hashtag_id` int NOT NULL,
-  `hashtag` varchar(50) COLLATE utf8mb4_general_ci NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+(13, 7, 6, 'Going great! Staying consistent 💪', '2026-11-27 09:00:07', NULL, NULL),
+(14, 1, 3, 'Test', '2026-12-03 13:15:49', NULL, NULL),
+(15, 1, 2, 'Hello', '2026-12-03 13:16:00', NULL, NULL);
 
 --
 -- Dumping data for table `hashtags`
@@ -82,18 +59,6 @@ INSERT INTO `hashtags` (`hashtag_id`, `hashtag`) VALUES
 (8, 'food'),
 (9, 'music'),
 (10, 'nature');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `images`
---
-
-CREATE TABLE `images` (
-  `image_id` int NOT NULL,
-  `post_id` int DEFAULT NULL,
-  `name` text COLLATE utf8mb4_general_ci
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `images`
@@ -115,23 +80,6 @@ INSERT INTO `images` (`image_id`, `post_id`, `name`) VALUES
 (13, 13, 'city.jpg'),
 (14, 14, 'flowers.jpg'),
 (15, 15, 'motivation.jpg');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `posts`
---
-
-CREATE TABLE `posts` (
-  `post_id` int NOT NULL,
-  `user_id` int NOT NULL,
-  `caption` text COLLATE utf8mb4_general_ci,
-  `location` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `image_url` text COLLATE utf8mb4_general_ci,
-  `likes` int DEFAULT NULL,
-  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `posts`
@@ -159,17 +107,6 @@ INSERT INTO `posts` (`post_id`, `user_id`, `caption`, `location`, `image_url`, `
 (19, 27, 'Putting Dog Up for adoption!', 'Paris, France', 'https://picsum.photos/id/237/800/600', 0, '2026-12-02 08:10:52', '2026-12-02 08:10:52'),
 (20, 27, 'Aye Nice View', '', 'https://picsum.photos/id/29/800/600', 2, '2026-12-02 08:44:26', '2026-12-02 08:44:26'),
 (21, 28, 'Me When :)', 'Colombia', 'https://picsum.photos/id/1005/800/600', 1, '2026-12-02 08:55:40', '2026-12-02 08:55:40');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `post_hashtag`
---
-
-CREATE TABLE `post_hashtag` (
-  `post_id` int NOT NULL,
-  `hashtag_id` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `post_hashtag`
@@ -199,25 +136,15 @@ INSERT INTO `post_hashtag` (`post_id`, `hashtag_id`) VALUES
 (10, 10),
 (14, 10);
 
--- --------------------------------------------------------
-
 --
--- Table structure for table `users`
+-- Dumping data for table `threads`
 --
 
-CREATE TABLE `users` (
-  `user_id` int NOT NULL,
-  `username` varchar(100) COLLATE utf8mb4_general_ci NOT NULL,
-  `email` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
-  `date_of_birth` date DEFAULT NULL,
-  `password` text COLLATE utf8mb4_general_ci,
-  `bio` text COLLATE utf8mb4_general_ci,
-  `followers` int NOT NULL DEFAULT '0',
-  `following` int NOT NULL DEFAULT '0',
-  `profile_picture` text COLLATE utf8mb4_general_ci,
-  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+INSERT INTO `threads` (`thread_id`, `user_id`, `parent_thread_id`, `content`, `likes`, `created_at`, `updated_at`) VALUES
+(1, 1, NULL, 'Yo Anyone Wanna Have a dinner near my house?', 0, '2026-12-03 12:38:46', '2026-12-03 13:32:32'),
+(2, 2, 1, 'Yesss, i could bring my kids when and where is the party?', 0, '2026-12-03 12:38:46', '2026-12-03 13:32:38'),
+(3, 3, NULL, 'OMG, The newest Show Pixel Monsters Is SO PEAK!', 0, '2026-12-03 12:38:46', '2026-12-03 13:32:42'),
+(4, 4, NULL, 'Pixel Monsters is kinda mid.....', 0, '2026-12-03 12:38:46', '2026-12-03 13:32:44');
 
 --
 -- Dumping data for table `users`
@@ -237,18 +164,8 @@ INSERT INTO `users` (`user_id`, `username`, `email`, `date_of_birth`, `password`
 (11, 'may', 'may@gmail.com', '2005-05-05', 'ee4d988c65de860fabbfbcd27f73d50bbebe3fba37fe419284f4811389c30bdc', NULL, 0, 1, 'https', '2026-12-02 02:08:01', '2026-12-02 02:08:01'),
 (27, 'finn', 'ady@gmail.com', '2013-05-06', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'lol', '2026-12-02 03:18:46', '2026-12-02 03:18:46'),
 (28, 'Jun', 'TriMegistus@gmail.com', '2009-08-07', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'https://picsum.photos/id/91/200/200', '2026-12-02 08:52:19', '2026-12-02 08:52:19'),
-(29, 'test', 'test@test', '2026-12-01', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'http', '2026-12-02 13:12:53', '2026-12-02 13:12:53');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `user_comment_like`
---
-
-CREATE TABLE `user_comment_like` (
-  `user_id` int NOT NULL,
-  `comment_id` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+(29, 'test', 'test@test', '2026-12-01', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'http', '2026-12-02 13:12:53', '2026-12-02 13:12:53'),
+(30, 'lim', 'lim@gmail.com', '2023-12-03', '1e0afa83c8f066fd3f94ed5a3de611a5e2a00cffa764f92de70f4f8d9ef270e6', NULL, 0, 0, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdWXwH8SpaLvDUMeFigkKZbGfsSS7R_-AMbgC-tmOkVQ&s=10\n', '2026-12-03 12:44:35', '2026-12-03 12:44:35');
 
 --
 -- Dumping data for table `user_comment_like`
@@ -288,30 +205,6 @@ INSERT INTO `user_comment_like` (`user_id`, `comment_id`) VALUES
 (4, 15);
 
 --
--- Triggers `user_comment_like`
---
-DELIMITER $$
-CREATE TRIGGER `trAfterCommentLikeDelete` AFTER DELETE ON `user_comment_like` FOR EACH ROW BEGIN
-DECLARE likes INT DEFAULT 0$$
-DELIMITER ;
-DELIMITER $$
-CREATE TRIGGER `trAfterCommentLikeInsert` AFTER INSERT ON `user_comment_like` FOR EACH ROW BEGIN
-    DECLARE likes INT DEFAULT 0$$
-DELIMITER ;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `user_follow`
---
-
-CREATE TABLE `user_follow` (
-  `user_follow_id` int NOT NULL,
-  `follower_id` int DEFAULT '0',
-  `followee_id` int DEFAULT '0'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
 -- Dumping data for table `user_follow`
 --
 
@@ -338,35 +231,7 @@ INSERT INTO `user_follow` (`user_follow_id`, `follower_id`, `followee_id`) VALUE
 (20, 10, 1),
 (21, 10, 5),
 (22, 10, 6),
-(26, 11, 1);
-
---
--- Triggers `user_follow`
---
-DELIMITER $$
-CREATE TRIGGER `trAfterUserFollowDelete` AFTER DELETE ON `user_follow` FOR EACH ROW BEGIN
-DECLARE likes INT DEFAULT 0$$
-DELIMITER ;
-DELIMITER $$
-CREATE TRIGGER `trAfterUserFollowInsert` AFTER INSERT ON `user_follow` FOR EACH ROW BEGIN
-    DECLARE followers INT DEFAULT 0$$
-DELIMITER ;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `user_post_comment`
---
-
-CREATE TABLE `user_post_comment` (
-  `comment_id` int NOT NULL,
-  `user_id` int NOT NULL,
-  `post_id` int NOT NULL,
-  `content` text COLLATE utf8mb4_general_ci NOT NULL,
-  `likes` int NOT NULL,
-  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+(27, 11, 1);
 
 --
 -- Dumping data for table `user_post_comment`
@@ -388,17 +253,6 @@ INSERT INTO `user_post_comment` (`comment_id`, `user_id`, `post_id`, `content`, 
 (13, 8, 9, 'Love this vibe 🎵', 2, '2026-11-27 09:00:07', '2026-11-27 02:00:07'),
 (14, 2, 10, 'Nature is amazing!', 2, '2026-11-27 09:00:07', '2026-11-27 02:00:07'),
 (15, 5, 11, 'Road trips are the best!', 2, '2026-11-27 09:00:07', '2026-11-27 02:00:07');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `user_post_like`
---
-
-CREATE TABLE `user_post_like` (
-  `user_id` int NOT NULL,
-  `post_id` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `user_post_like`
@@ -455,186 +309,6 @@ INSERT INTO `user_post_like` (`user_id`, `post_id`) VALUES
 (11, 20),
 (27, 20),
 (11, 21);
-
---
--- Triggers `user_post_like`
---
-DELIMITER $$
-CREATE TRIGGER `trAfterPostLikeDelete` AFTER DELETE ON `user_post_like` FOR EACH ROW BEGIN
-    DECLARE likes INT DEFAULT 0$$
-DELIMITER ;
-DELIMITER $$
-CREATE TRIGGER `trAfterPostLikeInsert` AFTER INSERT ON `user_post_like` FOR EACH ROW BEGIN
-    DECLARE likes INT DEFAULT 0$$
-DELIMITER ;
-
---
--- Indexes for dumped tables
---
-
---
--- Indexes for table `chats`
---
-ALTER TABLE `chats`
-  ADD KEY `sender_id` (`sender_id`),
-  ADD KEY `receiver_id` (`receiver_id`);
-
---
--- Indexes for table `hashtags`
---
-ALTER TABLE `hashtags`
-  ADD PRIMARY KEY (`hashtag_id`);
-
---
--- Indexes for table `images`
---
-ALTER TABLE `images`
-  ADD PRIMARY KEY (`image_id`),
-  ADD KEY `post_id` (`post_id`);
-
---
--- Indexes for table `posts`
---
-ALTER TABLE `posts`
-  ADD PRIMARY KEY (`post_id`),
-  ADD KEY `fk_posts_users` (`user_id`);
-
---
--- Indexes for table `post_hashtag`
---
-ALTER TABLE `post_hashtag`
-  ADD PRIMARY KEY (`post_id`,`hashtag_id`),
-  ADD KEY `hashtag_id` (`hashtag_id`);
-
---
--- Indexes for table `users`
---
-ALTER TABLE `users`
-  ADD PRIMARY KEY (`user_id`),
-  ADD UNIQUE KEY `username` (`username`),
-  ADD UNIQUE KEY `email` (`email`);
-
---
--- Indexes for table `user_comment_like`
---
-ALTER TABLE `user_comment_like`
-  ADD PRIMARY KEY (`user_id`,`comment_id`),
-  ADD KEY `comment_id` (`comment_id`);
-
---
--- Indexes for table `user_follow`
---
-ALTER TABLE `user_follow`
-  ADD PRIMARY KEY (`user_follow_id`),
-  ADD KEY `follower` (`follower_id`),
-  ADD KEY `followee` (`followee_id`);
-
---
--- Indexes for table `user_post_comment`
---
-ALTER TABLE `user_post_comment`
-  ADD PRIMARY KEY (`comment_id`),
-  ADD KEY `user_id` (`user_id`),
-  ADD KEY `post_id` (`post_id`);
-
---
--- Indexes for table `user_post_like`
---
-ALTER TABLE `user_post_like`
-  ADD PRIMARY KEY (`user_id`,`post_id`),
-  ADD KEY `post_id` (`post_id`);
-
---
--- AUTO_INCREMENT for dumped tables
---
-
---
--- AUTO_INCREMENT for table `images`
---
-ALTER TABLE `images`
-  MODIFY `image_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
-
---
--- AUTO_INCREMENT for table `posts`
---
-ALTER TABLE `posts`
-  MODIFY `post_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
-
---
--- AUTO_INCREMENT for table `users`
---
-ALTER TABLE `users`
-  MODIFY `user_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
-
---
--- AUTO_INCREMENT for table `user_follow`
---
-ALTER TABLE `user_follow`
-  MODIFY `user_follow_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
-
---
--- AUTO_INCREMENT for table `user_post_comment`
---
-ALTER TABLE `user_post_comment`
-  MODIFY `comment_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
-
---
--- Constraints for dumped tables
---
-
---
--- Constraints for table `chats`
---
-ALTER TABLE `chats`
-  ADD CONSTRAINT `chats_ibfk_1` FOREIGN KEY (`sender_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `chats_ibfk_2` FOREIGN KEY (`receiver_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
-
---
--- Constraints for table `images`
---
-ALTER TABLE `images`
-  ADD CONSTRAINT `images_ibfk_1` FOREIGN KEY (`post_id`) REFERENCES `posts` (`post_id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
---
--- Constraints for table `posts`
---
-ALTER TABLE `posts`
-  ADD CONSTRAINT `fk_posts_users` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
---
--- Constraints for table `post_hashtag`
---
-ALTER TABLE `post_hashtag`
-  ADD CONSTRAINT `post_hashtag_ibfk_1` FOREIGN KEY (`post_id`) REFERENCES `posts` (`post_id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `post_hashtag_ibfk_2` FOREIGN KEY (`hashtag_id`) REFERENCES `hashtags` (`hashtag_id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
---
--- Constraints for table `user_comment_like`
---
-ALTER TABLE `user_comment_like`
-  ADD CONSTRAINT `user_comment_like_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `user_comment_like_ibfk_2` FOREIGN KEY (`comment_id`) REFERENCES `user_post_comment` (`comment_id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
---
--- Constraints for table `user_follow`
---
-ALTER TABLE `user_follow`
-  ADD CONSTRAINT `user_follow_ibfk_1` FOREIGN KEY (`follower_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `user_follow_ibfk_2` FOREIGN KEY (`followee_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
---
--- Constraints for table `user_post_comment`
---
-ALTER TABLE `user_post_comment`
-  ADD CONSTRAINT `user_post_comment_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `user_post_comment_ibfk_2` FOREIGN KEY (`post_id`) REFERENCES `posts` (`post_id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
---
--- Constraints for table `user_post_like`
---
-ALTER TABLE `user_post_like`
-  ADD CONSTRAINT `user_post_like_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `user_post_like_ibfk_2` FOREIGN KEY (`post_id`) REFERENCES `posts` (`post_id`) ON DELETE CASCADE ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
