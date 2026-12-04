@@ -28,6 +28,8 @@ class ThreadsFragment : Fragment() {
     private val threadList = ArrayList<ClassThreads>()
     private var account: ClassUsers? = null
 
+    private val userLike = ArrayList<Int>()
+
     private val replyLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
@@ -71,7 +73,7 @@ class ThreadsFragment : Fragment() {
         val currentUser = account ?: MainActivity.account
         binding.txtViewCurrentUsername.text = currentUser?.username ?: "User"
 
-        threadAdapter = ThreadAdapter(threadList) { selectedThread ->
+        threadAdapter = ThreadAdapter(threadList, userLike, currentUser?.user_id ?: 0) { selectedThread ->
             if (currentUser != null) {
                 var targetParentId = selectedThread.thread_id
                 val existingParent = selectedThread.parent_thread_id
@@ -102,6 +104,7 @@ class ThreadsFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        fetchUserThreadLike()
         fetchThreads()
     }
 
@@ -173,6 +176,40 @@ class ThreadsFragment : Fragment() {
                     "content" to content
                 )
             }
+        }
+
+        queue.add(stringRequest)
+    }
+    private fun fetchUserThreadLike() {
+        val currentUserId = (account ?: MainActivity.account)?.user_id ?: return
+        val url = "http://20.189.120.53/postpound/get_user_thread_like.php"
+        val queue = Volley.newRequestQueue(requireContext())
+
+        val stringRequest = object : StringRequest(
+            Request.Method.POST,
+            url,
+            { response ->
+                try {
+                    val jsonObject = JSONObject(response)
+                    if (jsonObject.getString("result") == "SUCCESS") {
+                        val dataArray = jsonObject.getJSONArray("data")
+                        userLike.clear()
+                        for (i in 0 until dataArray.length()) {
+                            userLike.add(dataArray.getInt(i))
+                        }
+                        threadAdapter.notifyDataSetChanged()
+                    }
+                } catch (e: Exception) {
+                    Log.e("POSTPOUND_JSON", "Parse error: ${e.message}")
+                }
+            },
+            { error ->
+                Log.e("POSTPOUND_VOLLEY", "Volley error: ${error.message}")
+            }
+        ) {
+            override fun getParams() = hashMapOf(
+                "user_id" to currentUserId.toString()
+            )
         }
 
         queue.add(stringRequest)
