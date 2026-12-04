@@ -51,6 +51,15 @@ class HomeFragment : Fragment() {
         fetchPosts()
         fetchUserLike()
 
+        binding.fabNewPost.setOnClickListener {
+            var createPostFragment = CreatePostFragment.newInstance()
+            requireActivity().supportFragmentManager.beginTransaction().apply {
+                replace(R.id.fragmentContainer, createPostFragment)
+                addToBackStack(null)
+                commit()
+            }
+        }
+
         feedAdapter = FeedPostAdapter(
             samplePosts,
             sampleUsers,
@@ -139,7 +148,7 @@ class HomeFragment : Fragment() {
             }
         ) {
             override fun getParams() = hashMapOf(
-                "account_id" to MainActivity.account?.user_id.toString()
+                "account_id" to account?.user_id.toString()
             )
         }
         queue.add(stringRequest)
@@ -178,7 +187,7 @@ class HomeFragment : Fragment() {
             }
         ) {
             override fun getParams() = hashMapOf(
-                "user_id" to MainActivity.account?.user_id.toString()
+                "user_id" to account?.user_id.toString()
             )
         }
     queue.add(stringRequest)
@@ -198,7 +207,7 @@ class HomeFragment : Fragment() {
         fun newInstance(account: ClassUsers?): HomeFragment {
             return HomeFragment().apply {
                 arguments = Bundle().apply {
-                    putSerializable(MainActivity.ACCOUNT, account)
+                    putSerializable(MainActivity.ACCOUNT, MainActivity.account)
                 }
             }
         }

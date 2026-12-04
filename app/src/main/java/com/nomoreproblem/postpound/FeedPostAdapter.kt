@@ -21,7 +21,7 @@ import androidx.fragment.app.Fragment
 
 class FeedPostAdapter(
     private val posts: ArrayList<ClassFeedPost>,
-    private val users: ArrayList<ClassUsers>? = null,
+    private val users: ArrayList<ClassUsers>,
     private val userLike: ArrayList<Int>? = null,
     private val onUserClick: (ClassUsers?) -> Unit
 ) : RecyclerView.Adapter<FeedPostAdapter.PostViewHolder>() {
@@ -44,7 +44,8 @@ class FeedPostAdapter(
         var isLiked : Boolean = false
 
         var i: Int = 0
-        while(i < users!!.count()){
+
+        while(i < users.count()){
             if(users[i].user_id == post.user_id){
                 user = users[i]
                 break
@@ -56,6 +57,7 @@ class FeedPostAdapter(
         holder.binding.txtLikeCount.text = "${post.likes} likes"
         holder.binding.txtCaption.text = "${user?.username} ${post.caption}"
 
+        
         Picasso.get()
             .load(post.image_url)
             .fit()
@@ -68,14 +70,17 @@ class FeedPostAdapter(
             .centerCrop()
             .into(holder.binding.imgAvatar)
 
-        i = 0
-        while(i < userLike!!.count()){
-            if(userLike[i] == post.post_id){
-                holder.binding.btnLike.setImageResource(com.nomoreproblem.postpound.R.drawable.baseline_favorite_24)
-                isLiked = true
+        userLike?.let{
+            i = 0
+            while(i < userLike.count()){
+                if(userLike[i] == post.post_id){
+                    holder.binding.btnLike.setImageResource(com.nomoreproblem.postpound.R.drawable.baseline_favorite_24)
+                    isLiked = true
+                }
+                i++
             }
-            i++
         }
+
 
         holder.binding.imgAvatar.setOnClickListener {
             onUserClick(user)

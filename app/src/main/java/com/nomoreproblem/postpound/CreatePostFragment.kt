@@ -81,7 +81,7 @@ class CreatePostFragment : Fragment() {
                 binding.btnSubmitPost.isEnabled = true
                 try {
                     val json = JSONObject(response)
-                    if (json.getString("result") == "SUCCESS") {
+                    if (json.getString("result").lowercase() == "success") {
                         Toast.makeText(requireContext(), "Post published!", Toast.LENGTH_SHORT).show()
                         binding.edittxtImageUrl.text?.clear()
                         binding.edittxtCaption.text?.clear()
@@ -113,10 +113,10 @@ class CreatePostFragment : Fragment() {
     }
 
     companion object {
-        fun newInstance(account: ClassUsers?): CreatePostFragment {
+        fun newInstance(): CreatePostFragment {
             return CreatePostFragment().apply {
                 arguments = Bundle().apply {
-                    putSerializable(MainActivity.ACCOUNT, account)
+                    putSerializable(MainActivity.ACCOUNT, MainActivity.account)
                 }
             }
         }

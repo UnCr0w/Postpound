@@ -139,7 +139,7 @@ class ChatFragment : Fragment() {
         fun newInstance(account: ClassUsers?): ChatFragment {
             return ChatFragment().apply {
                 arguments = Bundle().apply {
-                    putSerializable(MainActivity.ACCOUNT, account)
+                    putSerializable(MainActivity.ACCOUNT, MainActivity.account)
                 }
             }
         }
