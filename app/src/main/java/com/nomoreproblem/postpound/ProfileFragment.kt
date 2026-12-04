@@ -82,19 +82,13 @@ class ProfileFragment : Fragment() {
             binding.editEmail.setText(currentUser.email)
             binding.editFullname.setText(currentUser.username)
 
-<<<<<<< Updated upstream
-            // Load saved profile data, defaulting to the logged-in account
-            account?.let { user ->
-                binding.editEmail.setText(shared.getString("email", user.email))
-                binding.editFullname.setText(shared.getString("fullname", user.username))
-
-=======
             val currentAvatar = currentUser.profile_picture
             if (currentAvatar != null && currentAvatar.isNotEmpty()) {
                 binding.editAvatarUrl.setText(currentAvatar)
->>>>>>> Stashed changes
                 Picasso.get()
                     .load(currentAvatar)
+                    .resize(300, 300)
+                    .centerCrop()
                     .placeholder(R.drawable.outline_account_circle_24)
                     .error(R.drawable.outline_account_circle_24)
                     .into(binding.imgAvatar)
@@ -117,6 +111,8 @@ class ProfileFragment : Fragment() {
                     binding.editAvatarUrl.setText(chosenUrl)
                     Picasso.get()
                         .load(chosenUrl)
+                        .resize(300, 300)
+                        .centerCrop()
                         .placeholder(R.drawable.outline_account_circle_24)
                         .error(R.drawable.outline_account_circle_24)
                         .into(binding.imgAvatar)
@@ -138,20 +134,7 @@ class ProfileFragment : Fragment() {
             } else if (email.isEmpty() || fullname.isEmpty()) {
                 Toast.makeText(requireContext(), "Email and name cannot be empty", Toast.LENGTH_SHORT).show()
             } else {
-<<<<<<< Updated upstream
-                binding.btnToggleTheme.setIconResource(R.drawable.ic_dark_mode_toggle)
-            }
-        }
-        companion object {
-            fun newInstance(account: ClassUsers?): ProfileFragment {
-                return ProfileFragment().apply {
-                    arguments = Bundle().apply {
-                        putSerializable(MainActivity.ACCOUNT, account)
-                    }
-                }
-=======
                 updateProfileOnServer(currentUser, fullname, email, password, avatarUrl, shared)
->>>>>>> Stashed changes
             }
         }
 
@@ -197,6 +180,8 @@ class ProfileFragment : Fragment() {
                         if (avatarUrl.isNotEmpty()) {
                             Picasso.get()
                                 .load(avatarUrl)
+                                .resize(300, 300)
+                                .centerCrop()
                                 .placeholder(R.drawable.outline_account_circle_24)
                                 .error(R.drawable.outline_account_circle_24)
                                 .into(binding.imgAvatar)

@@ -1,23 +1,16 @@
 package com.nomoreproblem.postpound
 
-import android.R
 import android.content.Intent
-import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.android.volley.Request
 import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import com.nomoreproblem.postpound.databinding.ItemReelBinding
 import com.squareup.picasso.Picasso
-import org.json.JSONObject
-import androidx.fragment.app.Fragment
 
 class FeedPostAdapter(
     private val posts: ArrayList<ClassFeedPost>,
@@ -40,21 +33,27 @@ class FeedPostAdapter(
 
     override fun onBindViewHolder(holder: PostViewHolder, position: Int) {
         val post = posts[position]
-        var user : ClassUsers? = null
-        var isLiked : Boolean = false
+        var user: ClassUsers? = null
+        var isLiked: Boolean = false
 
         var i: Int = 0
-        while(i < users!!.count()){
-            if(users[i].user_id == post.user_id){
+        while (i < users!!.count()) {
+            if (users[i].user_id == post.user_id) {
                 user = users[i]
                 break
             }
             i++
         }
-        holder.binding.txtUsername.text = user?.username
+
+        var authorName = ""
+        if (user != null) {
+            authorName = user.username
+        }
+
+        holder.binding.txtUsername.text = authorName
         holder.binding.txtLocation.text = post.location
         holder.binding.txtLikeCount.text = "${post.likes} likes"
-        holder.binding.txtCaption.text = "${user?.username} ${post.caption}"
+        holder.binding.txtCaption.text = "$authorName ${post.caption}"
 
         Picasso.get()
             .load(post.image_url)
@@ -69,9 +68,8 @@ class FeedPostAdapter(
             .into(holder.binding.imgAvatar)
 
         i = 0
-        while(i < userLike!!.count()){
-            if(userLike[i] == post.post_id){
-                //bikin heart nya merah how?
+        while (i < userLike!!.count()) {
+            if (userLike[i] == post.post_id) {
                 holder.binding.btnLike.setImageResource(com.nomoreproblem.postpound.R.drawable.baseline_favorite_24)
                 isLiked = true
             }
@@ -87,7 +85,7 @@ class FeedPostAdapter(
             val isLikedValue: String
 
             val q = Volley.newRequestQueue(holder.itemView.context)
-            var url = "";
+            var url = ""
 
             if (isLiked) {
                 post.likes += 1
@@ -121,9 +119,15 @@ class FeedPostAdapter(
         }
 
         holder.binding.btnShare.setOnClickListener {
+            var shareBody = "$authorName: ${post.caption}"
+            val imageUrl: String? = post.image_url
+            if (imageUrl != null && imageUrl.isNotEmpty()) {
+                shareBody = "$shareBody\n\n$imageUrl"
+            }
+
             val sendIntent = Intent()
             sendIntent.action = Intent.ACTION_SEND
-            sendIntent.putExtra(Intent.EXTRA_TEXT, "${user?.username}: ${post.caption}")
+            sendIntent.putExtra(Intent.EXTRA_TEXT, shareBody)
             sendIntent.type = "text/plain"
 
             val shareIntent = Intent.createChooser(sendIntent, "Share via")
