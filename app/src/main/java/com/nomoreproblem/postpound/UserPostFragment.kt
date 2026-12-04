@@ -110,19 +110,16 @@ class UserPostFragment : Fragment() {
             .centerCrop()
             .into(binding.imgAvatar)
 
-        var i = 0
-        while(i < userPostLike!!.count()){
-            if(userPostLike!![i] == chosenPost?.post_id){
-                //bikin heart nya merah how?
-                binding.btnLike.setImageResource(com.nomoreproblem.postpound.R.drawable.baseline_favorite_24)
-                isLiked = true
+        userPostLike?.let{ likes ->
+            var i = 0
+            while(i < likes.count()){
+                if(likes[i] == chosenPost?.post_id){
+                    binding.btnLike.setImageResource(com.nomoreproblem.postpound.R.drawable.baseline_favorite_24)
+                    isLiked = true
+                }
+                i++
             }
-            i++
         }
-
-//        binding.imgAvatar.setOnClickListener {
-//            onUserClick(user)
-//        }
 
         binding.btnLike.setOnClickListener {
             isLiked = !isLiked

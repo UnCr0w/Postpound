@@ -78,10 +78,15 @@ class ProfileFragment : Fragment() {
         val shared = requireContext().getSharedPreferences("postpound_prefs", Context.MODE_PRIVATE)
         val currentUser = if (account != null) account else MainActivity.account
 
+       // selectedAvatarUrl = shared.getString("profile_picture", "").orEmpty()
+
+        // Load saved profile data, defaulting to the logged-in account
+//
+//                binding.editEmail.setText(shared.getString("email", user.email))
+//                binding.editFullname.setText(shared.getString("fullname", user.username))
         if (currentUser != null) {
             binding.editEmail.setText(currentUser.email)
             binding.editFullname.setText(currentUser.username)
-
             val currentAvatar = currentUser.profile_picture
             if (currentAvatar != null && currentAvatar.isNotEmpty()) {
                 binding.editAvatarUrl.setText(currentAvatar)
@@ -134,9 +139,10 @@ class ProfileFragment : Fragment() {
             } else if (email.isEmpty() || fullname.isEmpty()) {
                 Toast.makeText(requireContext(), "Email and name cannot be empty", Toast.LENGTH_SHORT).show()
             } else {
-                updateProfileOnServer(currentUser, fullname, email, password, avatarUrl, shared)
+                binding.btnToggleTheme.setIconResource(R.drawable.ic_dark_mode_toggle)
             }
         }
+
 
         updateThemeButton()
 
@@ -239,13 +245,24 @@ class ProfileFragment : Fragment() {
         }
     }
 
+//    companion object {
+//        fun newInstance(account: ClassUsers?): ProfileFragment {
+//            val fragment = ProfileFragment()
+//            val args = Bundle()
+//            args.putSerializable(MainActivity.ACCOUNT, account)
+//            fragment.arguments = args
+//            return fragment
+//        }
+//    }
+
     companion object {
         fun newInstance(account: ClassUsers?): ProfileFragment {
-            val fragment = ProfileFragment()
-            val args = Bundle()
-            args.putSerializable(MainActivity.ACCOUNT, account)
-            fragment.arguments = args
-            return fragment
+            return ProfileFragment().apply {
+                arguments = Bundle().apply {
+                    putSerializable(MainActivity.ACCOUNT, MainActivity.account)
+                }
+            }
+            //updateProfileOnServer(currentUser, fullname, email, password, avatarUrl, shared)
         }
     }
 }

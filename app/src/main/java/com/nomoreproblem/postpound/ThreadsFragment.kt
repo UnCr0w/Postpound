@@ -72,6 +72,13 @@ class ThreadsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         val currentUser = account ?: MainActivity.account
+
+        Picasso.get()
+            .load(currentUser?.profile_picture)
+            .fit()
+            .centerCrop()
+            .into(binding.imgCurrentUserAvatar)
+
         binding.txtViewCurrentUsername.text = currentUser?.username ?: "User"
 
         val avatarUrl = currentUser?.profile_picture

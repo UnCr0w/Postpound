@@ -14,7 +14,7 @@ import com.squareup.picasso.Picasso
 
 class FeedPostAdapter(
     private val posts: ArrayList<ClassFeedPost>,
-    private val users: ArrayList<ClassUsers>? = null,
+    private val users: ArrayList<ClassUsers>,
     private val userLike: ArrayList<Int>? = null,
     private val onUserClick: (ClassUsers?) -> Unit
 ) : RecyclerView.Adapter<FeedPostAdapter.PostViewHolder>() {
@@ -37,7 +37,7 @@ class FeedPostAdapter(
         var isLiked: Boolean = false
 
         var i: Int = 0
-        while (i < users!!.count()) {
+        while (i < users.count()) {
             if (users[i].user_id == post.user_id) {
                 user = users[i]
                 break
@@ -55,6 +55,7 @@ class FeedPostAdapter(
         holder.binding.txtLikeCount.text = "${post.likes} likes"
         holder.binding.txtCaption.text = "$authorName ${post.caption}"
 
+
         Picasso.get()
             .load(post.image_url)
             .fit()
@@ -67,71 +68,74 @@ class FeedPostAdapter(
             .centerCrop()
             .into(holder.binding.imgAvatar)
 
-        i = 0
-        while (i < userLike!!.count()) {
-            if (userLike[i] == post.post_id) {
-                holder.binding.btnLike.setImageResource(com.nomoreproblem.postpound.R.drawable.baseline_favorite_24)
-                isLiked = true
-            }
-            i++
-        }
-
-        holder.binding.imgAvatar.setOnClickListener {
-            onUserClick(user)
-        }
-
-        holder.binding.btnLike.setOnClickListener {
-            isLiked = !isLiked
-            val isLikedValue: String
-
-            val q = Volley.newRequestQueue(holder.itemView.context)
-            var url = ""
-
-            if (isLiked) {
-                post.likes += 1
-                isLikedValue = "1"
-                url = "http://20.189.120.53/postpound/insert_post_likes.php"
-                holder.binding.btnLike.setImageResource(com.nomoreproblem.postpound.R.drawable.baseline_favorite_24)
-            } else {
-                post.likes -= 1
-                isLikedValue = "0"
-                url = "http://20.189.120.53/postpound/delete_post_likes.php"
-                holder.binding.btnLike.setImageResource(com.nomoreproblem.postpound.R.drawable.baseline_favorite_border_24)
-            }
-
-            holder.binding.txtLikeCount.text = "${post.likes} likes"
-            val stringRequest = object : StringRequest(
-                Request.Method.POST,
-                url,
-                Response.Listener {
-                    Log.d("cekparams", it)
-                },
-                Response.ErrorListener {
-                    Log.d("cekparams", it.message.toString())
+        userLike?.let {
+            i = 0
+            while (i < userLike.count()) {
+                if (userLike[i] == post.post_id) {
+                    holder.binding.btnLike.setImageResource(com.nomoreproblem.postpound.R.drawable.baseline_favorite_24)
+                    isLiked = true
                 }
-            ) {
-                override fun getParams() = hashMapOf(
-                    "user_id" to MainActivity.account?.user_id.toString(),
-                    "post_id" to post.post_id.toString()
-                )
-            }
-            q.add(stringRequest)
-        }
-
-        holder.binding.btnShare.setOnClickListener {
-            var shareBody = "$authorName: ${post.caption}"
-            val imageUrl: String? = post.image_url
-            if (imageUrl != null && imageUrl.isNotEmpty()) {
-                shareBody = "$shareBody\n\n$imageUrl"
+                i++
             }
 
-            val sendIntent = Intent()
-            sendIntent.action = Intent.ACTION_SEND
-            sendIntent.putExtra(Intent.EXTRA_TEXT, shareBody)
-            sendIntent.type = "text/plain"
 
-            val shareIntent = Intent.createChooser(sendIntent, "Share via")
-            holder.itemView.context.startActivity(shareIntent)
+            holder.binding.imgAvatar.setOnClickListener {
+                onUserClick(user)
+            }
+
+            holder.binding.btnLike.setOnClickListener {
+                isLiked = !isLiked
+                val isLikedValue: String
+
+                val q = Volley.newRequestQueue(holder.itemView.context)
+                var url = ""
+
+                if (isLiked) {
+                    post.likes += 1
+                    isLikedValue = "1"
+                    url = "http://20.189.120.53/postpound/insert_post_likes.php"
+                    holder.binding.btnLike.setImageResource(com.nomoreproblem.postpound.R.drawable.baseline_favorite_24)
+                } else {
+                    post.likes -= 1
+                    isLikedValue = "0"
+                    url = "http://20.189.120.53/postpound/delete_post_likes.php"
+                    holder.binding.btnLike.setImageResource(com.nomoreproblem.postpound.R.drawable.baseline_favorite_border_24)
+                }
+
+                holder.binding.txtLikeCount.text = "${post.likes} likes"
+                val stringRequest = object : StringRequest(
+                    Request.Method.POST,
+                    url,
+                    Response.Listener {
+                        Log.d("cekparams", it)
+                    },
+                    Response.ErrorListener {
+                        Log.d("cekparams", it.message.toString())
+                    }
+                ) {
+                    override fun getParams() = hashMapOf(
+                        "user_id" to MainActivity.account?.user_id.toString(),
+                        "post_id" to post.post_id.toString()
+                    )
+                }
+                q.add(stringRequest)
+            }
+
+            holder.binding.btnShare.setOnClickListener {
+                var shareBody = "$authorName: ${post.caption}"
+                val imageUrl: String? = post.image_url
+                if (imageUrl != null && imageUrl.isNotEmpty()) {
+                    shareBody = "$shareBody\n\n$imageUrl"
+                }
+
+                val sendIntent = Intent()
+                sendIntent.action = Intent.ACTION_SEND
+                sendIntent.putExtra(Intent.EXTRA_TEXT, shareBody)
+                sendIntent.type = "text/plain"
+
+                val shareIntent = Intent.createChooser(sendIntent, "Share via")
+                holder.itemView.context.startActivity(shareIntent)
+            }
         }
         val currentUserId = MainActivity.account?.user_id ?: 0
         if (post.user_id == currentUserId) {
@@ -149,7 +153,6 @@ class FeedPostAdapter(
             }
         }
     }
-
     override fun getItemCount(): Int {
         return posts.size
     }

@@ -52,7 +52,9 @@ class HomeFragment : Fragment() {
         fetchUserLike()
 
         binding.fabNewPost.setOnClickListener {
-            var createPostFragment = CreatePostFragment.newInstance(account)
+
+            var createPostFragment = CreatePostFragment.newInstance()
+
             requireActivity().supportFragmentManager.beginTransaction().apply {
                 replace(R.id.fragmentContainer, createPostFragment)
                 addToBackStack(null)

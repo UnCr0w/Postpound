@@ -106,7 +106,7 @@ class ChatDetailActivity : AppCompatActivity() {
             { response ->
                 try {
                     val json = JSONObject(response)
-                    if (json.getString("result") == "SUCCESS") {
+                    if (json.getString("result").lowercase() == "success") {
                         val dataArray = json.getJSONArray("data").toString()
                         val listType = object : TypeToken<ArrayList<ClassChats>>() {}.type
                         val fetched: ArrayList<ClassChats> = Gson().fromJson(dataArray, listType)
@@ -147,7 +147,7 @@ class ChatDetailActivity : AppCompatActivity() {
                 binding.btnSend.isEnabled = true
                 try {
                     val json = JSONObject(response)
-                    if (json.getString("result") == "SUCCESS") {
+                    if (json.getString("result").lowercase() == "success") {
                         binding.addMessage.text.clear()
                         fetchConversation()
                     } else {

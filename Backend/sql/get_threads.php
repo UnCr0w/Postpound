@@ -16,7 +16,7 @@ $sql = "SELECT
             t.created_at,
             u.username,
             u.profile_picture,
-            t.likes AS like_count,
+            (SELECT COUNT(*) FROM user_thread_like utl WHERE utl.thread_id = t.thread_id) AS like_count,
             (SELECT COUNT(*) FROM threads r WHERE r.parent_thread_id = t.thread_id) AS reply_count
         FROM threads t
         JOIN users u ON t.user_id = u.user_id
@@ -53,3 +53,4 @@ if ($result) {
 
 $conn->close();
 ?>
+

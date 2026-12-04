@@ -15,10 +15,10 @@ $username = $_POST["username"] ?? "";
 if ($username != "") {
     $username = "%" . $username . "%";
     $c->set_charset("UTF8");
-    $sql = "SELECT * from users where users.username like ?;";
+    $sql = "SELECT * from users where users.username like ? AND users.user_id != ?;";
 
     $stmt = $c->prepare($sql);
-    $stmt->bind_param("s", $username);
+    $stmt->bind_param("si", $username, $account_id);
 
 } else if ($account_id != -1) {
     $c->set_charset("UTF8");

@@ -13,7 +13,7 @@ try {
 if (isset($_POST['user_id'])) {
     $user_id = (int) $_POST['user_id'];
 
-    $sql = "SELECT followee_id from user_follow where follower_id = ?";
+    $sql = "SELECT post_id from user_post_like where user_id = ?";
     $stmt = $c->prepare($sql);
     $stmt->bind_param("i", $user_id);
     $stmt->execute();
@@ -23,7 +23,7 @@ if (isset($_POST['user_id'])) {
     if ($result->num_rows > 0) {
         while ($row = $result->fetch_assoc()) {
             //Because MYSQL reads every column of database as string we need to change em to int or bool
-            $array[] =  (int) $row["followee_id"];
+            $array[] =  (int) $row["post_id"];
         }
         echo json_encode(array("result" => "SUCCESS", "data" => $array));
     } else {
@@ -36,4 +36,5 @@ if (isset($_POST['user_id'])) {
 
 $stmt->close();
 $c->close();
+
 ?>

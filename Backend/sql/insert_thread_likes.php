@@ -3,21 +3,29 @@ header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=utf-8");
 
 try {
-    // Adjust database name if needed
     $c = new mysqli("localhost", "user", "12345679", "postpound_db");
 } catch (Exception $e) {
     echo json_encode(array("result" => "ERROR", "message" => $e->getMessage()));
     die();
 }
 
-if (isset($_POST['follower_id']) && isset($_POST['followee_id'])) {
-    $follower_id = (int) $_POST['follower_id'];
-    $followee_id = (int) $_POST['followee_id'];
+if (isset($_POST['user_id']) && isset($_POST['thread_id'])) {
+    $user_id = (int) $_POST['user_id'];
+    $thread_id = (int) $_POST['thread_id'];
 
-    $sql = "DELETE FROM user_follow where follower_id = ? and followee_id = ?;";
+    $sql = "INSERT IGNORE INTO user_thread_like (user_id, thread_id) values (?, ?);";
     $stmt = $c->prepare($sql);
-    $stmt->bind_param("ii", $follower_id, $followee_id);
+    $stmt->bind_param("ii", $user_id, $thread_id);
     $stmt->execute();
+
+    if ($stmt->affected_rows > 0) {
+        $update = $c->prepare("UPDATE threads SET likes = likes + 1 WHERE thread_id = ?;");
+        $update->bind_param("i", $thread_id);
+        $update->execute();
+        $update->close();
+    }
+
+    $stmt->close();
     $info = array(
         "result" => "SUCCESS",
         "message" => "likes updated"
@@ -27,4 +35,6 @@ if (isset($_POST['follower_id']) && isset($_POST['followee_id'])) {
     $info = array("result" => "ERROR", "message" => "id is required");
     echo json_encode($info);
 }
+$c->close();
 ?>
+

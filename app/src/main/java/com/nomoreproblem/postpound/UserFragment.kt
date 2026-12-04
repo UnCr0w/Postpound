@@ -1,5 +1,6 @@
 package com.nomoreproblem.postpound
 
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -54,7 +55,6 @@ class UserFragment : Fragment() {
                     USER,
                     ClassUsers::class.java
                 ) as ClassUsers
-
 
                 userLike = requireArguments().getSerializable(
                     USERLIKES,
@@ -142,6 +142,15 @@ class UserFragment : Fragment() {
             q.add(stringRequest)
         }
 
+        binding.btnMessage.setOnClickListener {
+            val intent = Intent(requireContext(), ChatDetailActivity::class.java).apply {
+                putExtra("CURRENT_USER_ID", MainActivity.account?.user_id)
+                putExtra("OTHER_USER_ID", userAccount?.user_id)
+                putExtra("OTHER_USER_NAME", userAccount?.username)
+                putExtra("OTHER_USER_AVATAR", userAccount?.profile_picture)
+            }
+            startActivity(intent)
+        }
 
         userAdapter = UserProfileAdapter(samplePosts, userLike)
         {
