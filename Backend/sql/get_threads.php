@@ -8,7 +8,7 @@ if ($conn->connect_error) {
 }
 $conn->set_charset("utf8mb4");
 
-$sql = "SELECT 
+$sql = "SELECT
             t.thread_id,
             t.user_id,
             t.parent_thread_id,
@@ -16,13 +16,13 @@ $sql = "SELECT
             t.created_at,
             u.username,
             u.profile_picture,
-            t.likes AS like_count,
+            (SELECT COUNT(*) FROM user_thread_like utl WHERE utl.thread_id = t.thread_id) AS like_count,
             (SELECT COUNT(*) FROM threads r WHERE r.parent_thread_id = t.thread_id) AS reply_count
         FROM threads t
         JOIN users u ON t.user_id = u.user_id
         ORDER BY IFNULL(t.parent_thread_id, t.thread_id) DESC,
         t.parent_thread_id IS NOT NULL ASC,
-	t.created_at ASC"; 
+        t.created_at ASC";
 
 $result = $conn->query($sql);
 
@@ -53,3 +53,4 @@ if ($result) {
 
 $conn->close();
 ?>
+

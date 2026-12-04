@@ -93,7 +93,9 @@ class UserFragment : Fragment() {
                 i++
             }
         }
-
+        binding.btnBackUser.setOnClickListener {
+            requireActivity().supportFragmentManager.popBackStack()
+        }
         binding.txtUsername.setText(userAccount?.username)
         binding.txtFollowers.setText(userAccount?.followers.toString())
         binding.txtFollowing.setText(userAccount?.following.toString())
