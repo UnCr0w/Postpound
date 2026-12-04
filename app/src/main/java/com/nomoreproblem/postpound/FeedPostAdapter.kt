@@ -133,6 +133,21 @@ class FeedPostAdapter(
             val shareIntent = Intent.createChooser(sendIntent, "Share via")
             holder.itemView.context.startActivity(shareIntent)
         }
+        val currentUserId = MainActivity.account?.user_id ?: 0
+        if (post.user_id == currentUserId) {
+            holder.binding.btnMessage.visibility = android.view.View.GONE
+        } else {
+            holder.binding.btnMessage.visibility = android.view.View.VISIBLE
+            holder.binding.btnMessage.setOnClickListener {
+                val context = holder.itemView.context
+                val intent = Intent(context, ChatDetailActivity::class.java)
+                intent.putExtra("CURRENT_USER_ID", currentUserId)
+                intent.putExtra("OTHER_USER_ID", post.user_id)
+                intent.putExtra("OTHER_USER_NAME", authorName)
+                intent.putExtra("OTHER_USER_AVATAR", user?.profile_picture)
+                context.startActivity(intent)
+            }
+        }
     }
 
     override fun getItemCount(): Int {

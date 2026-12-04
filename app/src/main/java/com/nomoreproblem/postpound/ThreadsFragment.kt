@@ -19,6 +19,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.nomoreproblem.postpound.databinding.FragmentThreadsBinding
+import com.squareup.picasso.Picasso
 import org.json.JSONObject
 
 class ThreadsFragment : Fragment() {
@@ -72,6 +73,17 @@ class ThreadsFragment : Fragment() {
 
         val currentUser = account ?: MainActivity.account
         binding.txtViewCurrentUsername.text = currentUser?.username ?: "User"
+
+        val avatarUrl = currentUser?.profile_picture
+        if (avatarUrl != null && avatarUrl.isNotEmpty()) {
+            Picasso.get()
+                .load(avatarUrl)
+                .placeholder(R.drawable.outline_account_circle_24)
+                .error(R.drawable.outline_account_circle_24)
+                .fit()
+                .centerCrop()
+                .into(binding.imgCurrentUserAvatar)
+        }
 
         threadAdapter = ThreadAdapter(threadList, userLike, currentUser?.user_id ?: 0) { selectedThread ->
             if (currentUser != null) {
