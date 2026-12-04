@@ -57,7 +57,7 @@ class FeedPostAdapter(
         holder.binding.txtLikeCount.text = "${post.likes} likes"
         holder.binding.txtCaption.text = "${user?.username} ${post.caption}"
 
-        
+
         Picasso.get()
             .load(post.image_url)
             .fit()

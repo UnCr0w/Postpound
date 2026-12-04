@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 03, 2026 at 05:13 PM
+-- Generation Time: Dec 04, 2026 at 02:50 AM
 -- Server version: 8.0.46-0ubuntu0.24.04.5
 -- PHP Version: 8.3.6
 
@@ -65,7 +65,11 @@ INSERT INTO `chats` (`chat_id`, `sender_id`, `receiver_id`, `message`, `sent_at`
 (18, 29, 30, 'Well hello there', '2026-12-03 14:47:16', NULL, NULL),
 (19, 31, 29, 'Helloooooo', '2026-12-03 14:50:34', NULL, '2026-12-03 14:56:30'),
 (20, 31, 11, 'See if the ping works', '2026-12-03 14:50:46', NULL, '2026-12-03 16:42:24'),
-(21, 11, 29, 'Test 2.0', '2026-12-03 15:22:23', NULL, NULL);
+(21, 11, 29, 'Test 2.0', '2026-12-03 15:22:23', NULL, NULL),
+(22, 32, 11, 'Hii', '2026-12-03 17:55:14', NULL, NULL),
+(23, 32, 11, 'Im ignored', '2026-12-04 02:39:52', NULL, NULL),
+(24, 33, 28, 'Hii', '2026-12-04 02:46:27', NULL, NULL),
+(25, 33, 28, 'Hiiiii', '2026-12-04 02:47:24', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -172,9 +176,9 @@ INSERT INTO `posts` (`post_id`, `user_id`, `caption`, `location`, `image_url`, `
 (18, 27, 'Beautiful Skies', '', 'https://picsum.photos/id/1022/800/600', 0, '2026-12-02 08:07:22', '2026-12-02 08:07:22'),
 (19, 27, 'Putting Dog Up for adoption!', 'Paris, France', 'https://picsum.photos/id/237/800/600', 0, '2026-12-02 08:10:52', '2026-12-02 08:10:52'),
 (20, 27, 'Aye Nice View', '', 'https://picsum.photos/id/29/800/600', 2, '2026-12-02 08:44:26', '2026-12-02 08:44:26'),
-(21, 28, 'Me When :)', 'Colombia', 'https://picsum.photos/id/1005/800/600', 1, '2026-12-02 08:55:40', '2026-12-02 08:55:40'),
+(21, 28, 'Me When :)', 'Colombia', 'https://picsum.photos/id/1005/800/600', 2, '2026-12-02 08:55:40', '2026-12-02 08:55:40'),
 (22, 31, 'Test miss', '', 'https://i.pinimg.com/736x/37/68/00/37680066a94f2cc28f5b1c15bebeca63.jpg', 0, '2026-12-03 14:52:59', '2026-12-03 14:52:59'),
-(23, 11, 'Naturee', '', 'https://www.google.com/imgres?q=nature&imgurl=https%3A%2F%2Fnt.global.ssl.fastly.net%2Fbinaries%2Fcontent%2Fgallery%2Fwebsite%2Fnational%2Flibrary%2Four-cause%2Fon-the-shore-borrowdale-and-derwent-water-1518851.jpg&imgrefurl=https%3A%2F%2Fwww.nationaltrust.org.uk%2Four-cause%2Fnature-climate%2Fnature-conservation%2Feveryone-needs-nature&docid=TcFzpS893S_NdM&tbnid=tjfnG6rAaGuShM&vet=12ahUKEwjkqfHG27eYAxU42DgGHXL-IGAQnPAOegQIYRAA..i&w=2880&h=1620&hcb=2&ved=2ahUKEwjkqfHG27eYAxU42DgGHXL-IGAQnPAOegQIYRAA', 0, '2026-12-03 17:04:12', '2026-12-03 17:04:12');
+(25, 33, 'Have a drink', 'London', 'https://picsum.photos/id/1060/800/600', 1, '2026-12-04 02:46:54', '2026-12-04 02:46:54');
 
 -- --------------------------------------------------------
 
@@ -244,7 +248,9 @@ INSERT INTO `threads` (`thread_id`, `user_id`, `parent_thread_id`, `content`, `l
 (4, 4, NULL, 'Pixel Monsters is kinda mid.....', 0, '2026-12-03 12:38:46', '2026-12-03 13:32:44'),
 (5, 27, NULL, 'The situation in Finland is very crazy', 0, '2026-12-03 15:01:56', '2026-12-03 15:01:56'),
 (6, 28, 4, 'Sarah lee more like Sarah Lyinggg XD', 0, '2026-12-03 16:14:22', '2026-12-03 16:14:22'),
-(7, 28, 3, 'Facts Kingg', 0, '2026-12-03 16:14:46', '2026-12-03 16:14:46');
+(7, 28, 3, 'Facts Kingg', 0, '2026-12-03 16:14:46', '2026-12-03 16:14:46'),
+(8, 32, NULL, 'Apa kabar?', 0, '2026-12-03 17:55:02', '2026-12-03 17:55:02'),
+(9, 33, NULL, 'Helloo', 0, '2026-12-04 02:47:14', '2026-12-04 02:47:14');
 
 -- --------------------------------------------------------
 
@@ -284,10 +290,12 @@ INSERT INTO `users` (`user_id`, `username`, `email`, `date_of_birth`, `password`
 (10, 'olivia_nature', 'olivia@example.com', '1998-07-30', 'fd1ec6bd5ed445c70f66fd76a1ca67b81fade50e55114cdb9da7a77d041e6d6e', 'Nature enthusiast 🌿', 0, 3, 'https://i.pravatar.cc/300?img=20', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
 (11, 'may', 'may@gmail.com', '2005-05-05', 'ee4d988c65de860fabbfbcd27f73d50bbebe3fba37fe419284f4811389c30bdc', NULL, 0, 1, 'https', '2026-12-02 02:08:01', '2026-12-02 02:08:01'),
 (27, 'finn', 'ady@gmail.com', '2013-05-06', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'lol', '2026-12-02 03:18:46', '2026-12-02 03:18:46'),
-(28, 'Jun', 'TriMegistus@gmail.com', '2009-08-07', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'https://picsum.photos/id/91/200/200', '2026-12-02 08:52:19', '2026-12-02 08:52:19'),
+(28, 'Jun', 'TriMegistus@gmail.com', '2009-08-07', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 1, 0, 'https://picsum.photos/id/91/200/200', '2026-12-02 08:52:19', '2026-12-02 08:52:19'),
 (29, 'test', 'test@test', '2026-12-01', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'http', '2026-12-02 13:12:53', '2026-12-02 13:12:53'),
 (30, 'lim', 'lim@gmail.com', '2023-12-03', '1e0afa83c8f066fd3f94ed5a3de611a5e2a00cffa764f92de70f4f8d9ef270e6', NULL, 0, 0, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdWXwH8SpaLvDUMeFigkKZbGfsSS7R_-AMbgC-tmOkVQ&s=10\n', '2026-12-03 12:44:35', '2026-12-03 12:44:35'),
-(31, 'second', 'second@test', '2018-12-05', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'https://pin.it/3qE79ibqA', '2026-12-03 14:50:08', '2026-12-03 14:50:08');
+(31, 'second', 'second@test', '2018-12-05', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'https://pin.it/3qE79ibqA', '2026-12-03 14:50:08', '2026-12-03 14:50:08'),
+(32, 'rud', 'rud@gmail.com', '1986-12-04', 'ca2c7a664f9deccdc40ff848c2902a318e95a394debc4835bc0020121dbe7fa4', NULL, 0, 0, '', '2026-12-03 17:53:30', '2026-12-03 17:53:30'),
+(33, 'cal', 'cal@gmail.com', '2011-12-04', 'f28c5d59eb1307e88ffc2943867931a33eaa9dbd2e246e40e60c1c12139bd960', NULL, 0, 1, 'https://i.pravatar.cc/300?img=12', '2026-12-04 02:46:07', '2026-12-04 02:46:07');
 
 -- --------------------------------------------------------
 
@@ -378,7 +386,8 @@ INSERT INTO `user_follow` (`user_follow_id`, `follower_id`, `followee_id`) VALUE
 (20, 10, 1),
 (21, 10, 5),
 (22, 10, 6),
-(28, 11, 1);
+(28, 11, 1),
+(31, 33, 28);
 
 -- --------------------------------------------------------
 
@@ -484,7 +493,9 @@ INSERT INTO `user_post_like` (`user_id`, `post_id`) VALUES
 (11, 16),
 (11, 20),
 (27, 20),
-(11, 21);
+(11, 21),
+(33, 21),
+(33, 25);
 
 -- --------------------------------------------------------
 
@@ -599,7 +610,7 @@ ALTER TABLE `user_thread_like`
 -- AUTO_INCREMENT for table `chats`
 --
 ALTER TABLE `chats`
-  MODIFY `chat_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `chat_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
 
 --
 -- AUTO_INCREMENT for table `images`
@@ -611,25 +622,25 @@ ALTER TABLE `images`
 -- AUTO_INCREMENT for table `posts`
 --
 ALTER TABLE `posts`
-  MODIFY `post_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `post_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
 
 --
 -- AUTO_INCREMENT for table `threads`
 --
 ALTER TABLE `threads`
-  MODIFY `thread_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `thread_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
+  MODIFY `user_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
 
 --
 -- AUTO_INCREMENT for table `user_follow`
 --
 ALTER TABLE `user_follow`
-  MODIFY `user_follow_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+  MODIFY `user_follow_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT for table `user_post_comment`

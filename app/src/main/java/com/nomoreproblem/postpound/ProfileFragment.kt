@@ -80,9 +80,19 @@ class ProfileFragment : Fragment() {
 
             // Load saved profile data, defaulting to the logged-in account
             account?.let { user ->
-                binding.editEmail.setText(shared.getString("email", user.email))
-                binding.editFullname.setText(shared.getString("fullname", user.username))
+                binding.editEmail.setText(account?.email)
+                binding.editFullname.setText(account?.username)
+//
+//                binding.editEmail.setText(shared.getString("email", user.email))
+//                binding.editFullname.setText(shared.getString("fullname", user.username))
 
+                if(account?.profile_picture != "" || account?.profile_picture != null){
+                    Picasso.get()
+                        .load(account?.profile_picture)
+                        .placeholder(R.drawable.outline_account_circle_24)
+                        .error(R.drawable.outline_account_circle_24)
+                        .into(binding.imgAvatar)
+                }
                 Picasso.get()
                     .load(selectedAvatarUrl.takeIf { it.isNotBlank() })
                     .placeholder(R.drawable.outline_account_circle_24)
@@ -159,7 +169,7 @@ class ProfileFragment : Fragment() {
             fun newInstance(account: ClassUsers?): ProfileFragment {
                 return ProfileFragment().apply {
                     arguments = Bundle().apply {
-                        putSerializable(MainActivity.ACCOUNT, account)
+                        putSerializable(MainActivity.ACCOUNT, MainActivity.account)
                     }
                 }
             }
