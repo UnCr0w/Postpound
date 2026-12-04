@@ -77,11 +77,14 @@ class MainActivity : AppCompatActivity() {
             true
         }
 
+
     }
 
     fun navigateToFeed() {
         binding.viewPager.currentItem = 0
     }
+
+
 }
 
 

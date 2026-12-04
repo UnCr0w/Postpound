@@ -43,14 +43,17 @@ class UserProfileAdapter (
     ) {
         val post = posts[position]
 
-        var i: Int = 0
-        while(i < userLike!!.count()){
-            if(userLike[i] == post.post_id){
-                //bikin heart nya merah how?
-                holder.binding.imgHeart.setImageResource(com.nomoreproblem.postpound.R.drawable.baseline_favorite_24)
+        userLike?.let{
+            var i: Int = 0
+            while(i < userLike.count()){
+                if(userLike[i] == post.post_id){
+                    //bikin heart nya merah how?
+                    holder.binding.imgHeart.setImageResource(com.nomoreproblem.postpound.R.drawable.baseline_favorite_24)
+                }
+                i++
             }
-            i++
         }
+
         holder.binding.txtLikes.setText(post.likes.toString())
 
         Picasso.get()
