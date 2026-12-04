@@ -10,13 +10,13 @@ try {
     die();
 }
 
-if (isset($_POST['user_id']) && isset($_POST['post_id'])) {
-    $user_id = (int) $_POST['user_id'];
-    $post_id = (int) $_POST['post_id'];
+if (isset($_POST['follower_id']) && isset($_POST['followee_id'])) {
+    $follower_id = (int) $_POST['follower_id'];
+    $followee_id = (int) $_POST['followee_id'];
 
-    $sql = "DELETE FROM user_post_like where user_id = ? and post_id = ?;";
+    $sql = "DELETE FROM user_follow where follower_id = ? and followee_id = ?;";
     $stmt = $c->prepare($sql);
-    $stmt->bind_param("ii", $user_id, $post_id);
+    $stmt->bind_param("ii", $follower_id, $followee_id);
     $stmt->execute();
     $info = array(
         "result" => "SUCCESS",
@@ -27,4 +27,8 @@ if (isset($_POST['user_id']) && isset($_POST['post_id'])) {
     $info = array("result" => "ERROR", "message" => "id is required");
     echo json_encode($info);
 }
+
+$stmt->close();
+$c->close();
+
 ?>

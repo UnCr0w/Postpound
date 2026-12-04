@@ -27,4 +27,7 @@ if (isset($_POST['user_id']) && isset($_POST['post_id'])) {
     $info = array("result" => "ERROR", "message" => "id is required");
     echo json_encode($info);
 }
+
+$stmt->close();
+$c>close();
 ?>

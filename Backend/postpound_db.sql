@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 03, 2026 at 02:46 PM
+-- Generation Time: Dec 04, 2026 at 04:19 AM
 -- Server version: 10.4.32-MariaDB-log
 -- PHP Version: 8.2.12
 
@@ -20,6 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Database: `postpound_db`
 --
+CREATE DATABASE IF NOT EXISTS `postpound_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `postpound_db`;
 
 -- --------------------------------------------------------
 
@@ -27,6 +29,7 @@ SET time_zone = "+00:00";
 -- Table structure for table `chats`
 --
 
+DROP TABLE IF EXISTS `chats`;
 CREATE TABLE `chats` (
   `chat_id` int(11) NOT NULL,
   `sender_id` int(11) NOT NULL,
@@ -56,7 +59,19 @@ INSERT INTO `chats` (`chat_id`, `sender_id`, `receiver_id`, `message`, `sent_at`
 (12, 6, 7, 'Hey David! How is your fitness journey?', '2026-11-27 09:00:07', NULL, '2026-11-27 09:00:07'),
 (13, 7, 6, 'Going great! Staying consistent 💪', '2026-11-27 09:00:07', NULL, NULL),
 (14, 1, 3, 'Test', '2026-12-03 13:15:49', NULL, NULL),
-(15, 1, 2, 'Hello', '2026-12-03 13:16:00', NULL, NULL);
+(15, 1, 2, 'Hello', '2026-12-03 13:16:00', NULL, NULL),
+(16, 1, 4, 'Hello', '2026-12-03 14:10:43', NULL, NULL),
+(17, 29, 11, 'Test', '2026-12-03 14:30:18', NULL, '2026-12-03 15:22:16'),
+(18, 29, 30, 'Well hello there', '2026-12-03 14:47:16', NULL, NULL),
+(19, 31, 29, 'Helloooooo', '2026-12-03 14:50:34', NULL, '2026-12-03 14:56:30'),
+(20, 31, 11, 'See if the ping works', '2026-12-03 14:50:46', NULL, '2026-12-03 16:42:24'),
+(21, 11, 29, 'Test 2.0', '2026-12-03 15:22:23', NULL, NULL),
+(22, 32, 11, 'Hii', '2026-12-03 17:55:14', NULL, NULL),
+(23, 32, 11, 'Im ignored', '2026-12-04 02:39:52', NULL, NULL),
+(24, 33, 28, 'Hii', '2026-12-04 02:46:27', NULL, NULL),
+(25, 33, 28, 'Hiiiii', '2026-12-04 02:47:24', NULL, NULL),
+(30, 36, 33, 'Hii', '2026-12-04 03:13:37', NULL, NULL),
+(31, 36, 1, 'Hello', '2026-12-04 03:14:30', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -64,6 +79,7 @@ INSERT INTO `chats` (`chat_id`, `sender_id`, `receiver_id`, `message`, `sent_at`
 -- Table structure for table `hashtags`
 --
 
+DROP TABLE IF EXISTS `hashtags`;
 CREATE TABLE `hashtags` (
   `hashtag_id` int(11) NOT NULL,
   `hashtag` varchar(50) NOT NULL
@@ -91,6 +107,7 @@ INSERT INTO `hashtags` (`hashtag_id`, `hashtag`) VALUES
 -- Table structure for table `images`
 --
 
+DROP TABLE IF EXISTS `images`;
 CREATE TABLE `images` (
   `image_id` int(11) NOT NULL,
   `post_id` int(11) DEFAULT NULL,
@@ -124,6 +141,7 @@ INSERT INTO `images` (`image_id`, `post_id`, `name`) VALUES
 -- Table structure for table `posts`
 --
 
+DROP TABLE IF EXISTS `posts`;
 CREATE TABLE `posts` (
   `post_id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
@@ -160,7 +178,10 @@ INSERT INTO `posts` (`post_id`, `user_id`, `caption`, `location`, `image_url`, `
 (18, 27, 'Beautiful Skies', '', 'https://picsum.photos/id/1022/800/600', 0, '2026-12-02 08:07:22', '2026-12-02 08:07:22'),
 (19, 27, 'Putting Dog Up for adoption!', 'Paris, France', 'https://picsum.photos/id/237/800/600', 0, '2026-12-02 08:10:52', '2026-12-02 08:10:52'),
 (20, 27, 'Aye Nice View', '', 'https://picsum.photos/id/29/800/600', 2, '2026-12-02 08:44:26', '2026-12-02 08:44:26'),
-(21, 28, 'Me When :)', 'Colombia', 'https://picsum.photos/id/1005/800/600', 1, '2026-12-02 08:55:40', '2026-12-02 08:55:40');
+(21, 28, 'Me When :)', 'Colombia', 'https://picsum.photos/id/1005/800/600', 3, '2026-12-02 08:55:40', '2026-12-02 08:55:40'),
+(22, 31, 'Test miss', '', 'https://i.pinimg.com/736x/37/68/00/37680066a94f2cc28f5b1c15bebeca63.jpg', 0, '2026-12-03 14:52:59', '2026-12-03 14:52:59'),
+(25, 33, 'Have a drink', 'London', 'https://picsum.photos/id/1060/800/600', 1, '2026-12-04 02:46:54', '2026-12-04 02:46:54'),
+(28, 36, 'Castle', 'UK', 'https://fastly.picsum.photos/id/1040/800/600.jpg?hmac=_eXEs7OFdZMRFc79WXNCrnXgJYkMoxa3Dq7k9nDPgEQ', 0, '2026-12-04 03:13:58', '2026-12-04 03:13:58');
 
 -- --------------------------------------------------------
 
@@ -168,6 +189,7 @@ INSERT INTO `posts` (`post_id`, `user_id`, `caption`, `location`, `image_url`, `
 -- Table structure for table `post_hashtag`
 --
 
+DROP TABLE IF EXISTS `post_hashtag`;
 CREATE TABLE `post_hashtag` (
   `post_id` int(11) NOT NULL,
   `hashtag_id` int(11) NOT NULL
@@ -207,6 +229,7 @@ INSERT INTO `post_hashtag` (`post_id`, `hashtag_id`) VALUES
 -- Table structure for table `threads`
 --
 
+DROP TABLE IF EXISTS `threads`;
 CREATE TABLE `threads` (
   `thread_id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
@@ -225,7 +248,13 @@ INSERT INTO `threads` (`thread_id`, `user_id`, `parent_thread_id`, `content`, `l
 (1, 1, NULL, 'Yo Anyone Wanna Have a dinner near my house?', 0, '2026-12-03 12:38:46', '2026-12-03 13:32:32'),
 (2, 2, 1, 'Yesss, i could bring my kids when and where is the party?', 0, '2026-12-03 12:38:46', '2026-12-03 13:32:38'),
 (3, 3, NULL, 'OMG, The newest Show Pixel Monsters Is SO PEAK!', 0, '2026-12-03 12:38:46', '2026-12-03 13:32:42'),
-(4, 4, NULL, 'Pixel Monsters is kinda mid.....', 0, '2026-12-03 12:38:46', '2026-12-03 13:32:44');
+(4, 4, NULL, 'Pixel Monsters is kinda mid.....', 0, '2026-12-03 12:38:46', '2026-12-03 13:32:44'),
+(5, 27, NULL, 'The situation in Finland is very crazy', 0, '2026-12-03 15:01:56', '2026-12-03 15:01:56'),
+(6, 28, 4, 'Sarah lee more like Sarah Lyinggg XD', 0, '2026-12-03 16:14:22', '2026-12-03 16:14:22'),
+(7, 28, 3, 'Facts Kingg', 0, '2026-12-03 16:14:46', '2026-12-03 16:14:46'),
+(8, 32, NULL, 'Apa kabar?', 0, '2026-12-03 17:55:02', '2026-12-03 17:55:02'),
+(9, 33, NULL, 'Helloo', 0, '2026-12-04 02:47:14', '2026-12-04 02:47:14'),
+(12, 36, NULL, 'Good morning', 0, '2026-12-04 03:14:10', '2026-12-04 03:14:10');
 
 -- --------------------------------------------------------
 
@@ -233,6 +262,7 @@ INSERT INTO `threads` (`thread_id`, `user_id`, `parent_thread_id`, `content`, `l
 -- Table structure for table `users`
 --
 
+DROP TABLE IF EXISTS `users`;
 CREATE TABLE `users` (
   `user_id` int(11) NOT NULL,
   `username` varchar(100) NOT NULL,
@@ -264,9 +294,13 @@ INSERT INTO `users` (`user_id`, `username`, `email`, `date_of_birth`, `password`
 (10, 'olivia_nature', 'olivia@example.com', '1998-07-30', 'fd1ec6bd5ed445c70f66fd76a1ca67b81fade50e55114cdb9da7a77d041e6d6e', 'Nature enthusiast 🌿', 0, 3, 'https://i.pravatar.cc/300?img=20', '2026-11-27 09:00:07', '2026-11-27 09:00:07'),
 (11, 'may', 'may@gmail.com', '2005-05-05', 'ee4d988c65de860fabbfbcd27f73d50bbebe3fba37fe419284f4811389c30bdc', NULL, 0, 1, 'https', '2026-12-02 02:08:01', '2026-12-02 02:08:01'),
 (27, 'finn', 'ady@gmail.com', '2013-05-06', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'lol', '2026-12-02 03:18:46', '2026-12-02 03:18:46'),
-(28, 'Jun', 'TriMegistus@gmail.com', '2009-08-07', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'https://picsum.photos/id/91/200/200', '2026-12-02 08:52:19', '2026-12-02 08:52:19'),
+(28, 'Jun', 'TriMegistus@gmail.com', '2009-08-07', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 1, 0, 'https://picsum.photos/id/91/200/200', '2026-12-02 08:52:19', '2026-12-02 08:52:19'),
 (29, 'test', 'test@test', '2026-12-01', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'http', '2026-12-02 13:12:53', '2026-12-02 13:12:53'),
-(30, 'lim', 'lim@gmail.com', '2023-12-03', '1e0afa83c8f066fd3f94ed5a3de611a5e2a00cffa764f92de70f4f8d9ef270e6', NULL, 0, 0, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdWXwH8SpaLvDUMeFigkKZbGfsSS7R_-AMbgC-tmOkVQ&s=10\n', '2026-12-03 12:44:35', '2026-12-03 12:44:35');
+(30, 'lim', 'lim@gmail.com', '2023-12-03', '1e0afa83c8f066fd3f94ed5a3de611a5e2a00cffa764f92de70f4f8d9ef270e6', NULL, 0, 0, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdWXwH8SpaLvDUMeFigkKZbGfsSS7R_-AMbgC-tmOkVQ&s=10\n', '2026-12-03 12:44:35', '2026-12-03 12:44:35'),
+(31, 'second', 'second@test', '2018-12-05', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', NULL, 0, 0, 'https://pin.it/3qE79ibqA', '2026-12-03 14:50:08', '2026-12-03 14:50:08'),
+(32, 'rud', 'rud@gmail.com', '1986-12-04', 'ca2c7a664f9deccdc40ff848c2902a318e95a394debc4835bc0020121dbe7fa4', NULL, 0, 0, '', '2026-12-03 17:53:30', '2026-12-03 17:53:30'),
+(33, 'cal', 'cal@gmail.com', '2011-12-04', 'f28c5d59eb1307e88ffc2943867931a33eaa9dbd2e246e40e60c1c12139bd960', NULL, 0, 1, 'https://i.pravatar.cc/300?img=12', '2026-12-04 02:46:07', '2026-12-04 02:46:07'),
+(36, 'jane', 'jane@gmail.com', '2008-12-04', '81f8f6dde88365f3928796ec7aa53f72820b06db8664f5fe76a7eb13e24546a2', NULL, 0, 0, 'https://i.pravatar.cc/300?img=21', '2026-12-04 03:12:49', '2026-12-04 03:12:49');
 
 -- --------------------------------------------------------
 
@@ -274,6 +308,7 @@ INSERT INTO `users` (`user_id`, `username`, `email`, `date_of_birth`, `password`
 -- Table structure for table `user_comment_like`
 --
 
+DROP TABLE IF EXISTS `user_comment_like`;
 CREATE TABLE `user_comment_like` (
   `user_id` int(11) NOT NULL,
   `comment_id` int(11) NOT NULL
@@ -319,6 +354,7 @@ INSERT INTO `user_comment_like` (`user_id`, `comment_id`) VALUES
 --
 -- Triggers `user_comment_like`
 --
+DROP TRIGGER IF EXISTS `trAfterCommentLikeDelete`;
 DELIMITER $$
 CREATE TRIGGER `trAfterCommentLikeDelete` AFTER DELETE ON `user_comment_like` FOR EACH ROW BEGIN
 DECLARE likes INT DEFAULT 0;
@@ -334,6 +370,7 @@ DECLARE likes INT DEFAULT 0;
 END
 $$
 DELIMITER ;
+DROP TRIGGER IF EXISTS `trAfterCommentLikeInsert`;
 DELIMITER $$
 CREATE TRIGGER `trAfterCommentLikeInsert` AFTER INSERT ON `user_comment_like` FOR EACH ROW BEGIN
     DECLARE likes INT DEFAULT 0;
@@ -356,6 +393,7 @@ DELIMITER ;
 -- Table structure for table `user_follow`
 --
 
+DROP TABLE IF EXISTS `user_follow`;
 CREATE TABLE `user_follow` (
   `user_follow_id` int(11) NOT NULL,
   `follower_id` int(11) DEFAULT 0,
@@ -389,11 +427,13 @@ INSERT INTO `user_follow` (`user_follow_id`, `follower_id`, `followee_id`) VALUE
 (20, 10, 1),
 (21, 10, 5),
 (22, 10, 6),
-(27, 11, 1);
+(28, 11, 1),
+(31, 33, 28);
 
 --
 -- Triggers `user_follow`
 --
+DROP TRIGGER IF EXISTS `trAfterUserFollowDelete`;
 DELIMITER $$
 CREATE TRIGGER `trAfterUserFollowDelete` AFTER DELETE ON `user_follow` FOR EACH ROW BEGIN
 DECLARE likes INT DEFAULT 0;
@@ -420,6 +460,7 @@ DECLARE likes INT DEFAULT 0;
 END
 $$
 DELIMITER ;
+DROP TRIGGER IF EXISTS `trAfterUserFollowInsert`;
 DELIMITER $$
 CREATE TRIGGER `trAfterUserFollowInsert` AFTER INSERT ON `user_follow` FOR EACH ROW BEGIN
     DECLARE followers INT DEFAULT 0;
@@ -451,6 +492,7 @@ DELIMITER ;
 -- Table structure for table `user_post_comment`
 --
 
+DROP TABLE IF EXISTS `user_post_comment`;
 CREATE TABLE `user_post_comment` (
   `comment_id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
@@ -488,6 +530,7 @@ INSERT INTO `user_post_comment` (`comment_id`, `user_id`, `post_id`, `content`, 
 -- Table structure for table `user_post_like`
 --
 
+DROP TABLE IF EXISTS `user_post_like`;
 CREATE TABLE `user_post_like` (
   `user_id` int(11) NOT NULL,
   `post_id` int(11) NOT NULL
@@ -547,11 +590,14 @@ INSERT INTO `user_post_like` (`user_id`, `post_id`) VALUES
 (11, 16),
 (11, 20),
 (27, 20),
-(11, 21);
+(11, 21),
+(33, 21),
+(33, 25);
 
 --
 -- Triggers `user_post_like`
 --
+DROP TRIGGER IF EXISTS `trAfterPostLikeDelete`;
 DELIMITER $$
 CREATE TRIGGER `trAfterPostLikeDelete` AFTER DELETE ON `user_post_like` FOR EACH ROW BEGIN
     DECLARE likes INT DEFAULT 0;
@@ -567,6 +613,7 @@ CREATE TRIGGER `trAfterPostLikeDelete` AFTER DELETE ON `user_post_like` FOR EACH
 END
 $$
 DELIMITER ;
+DROP TRIGGER IF EXISTS `trAfterPostLikeInsert`;
 DELIMITER $$
 CREATE TRIGGER `trAfterPostLikeInsert` AFTER INSERT ON `user_post_like` FOR EACH ROW BEGIN
     DECLARE likes INT DEFAULT 0;
@@ -589,6 +636,7 @@ DELIMITER ;
 -- Table structure for table `user_thread_like`
 --
 
+DROP TABLE IF EXISTS `user_thread_like`;
 CREATE TABLE `user_thread_like` (
   `user_id` int(11) NOT NULL,
   `thread_id` int(11) NOT NULL,
@@ -598,6 +646,7 @@ CREATE TABLE `user_thread_like` (
 --
 -- Triggers `user_thread_like`
 --
+DROP TRIGGER IF EXISTS `trAfterThreadLikeDelete`;
 DELIMITER $$
 CREATE TRIGGER `trAfterThreadLikeDelete` AFTER DELETE ON `user_thread_like` FOR EACH ROW BEGIN
     DECLARE likes INT DEFAULT 0;
@@ -613,6 +662,7 @@ CREATE TRIGGER `trAfterThreadLikeDelete` AFTER DELETE ON `user_thread_like` FOR 
 end
 $$
 DELIMITER ;
+DROP TRIGGER IF EXISTS `trAfterThreadLikeInsert`;
 DELIMITER $$
 CREATE TRIGGER `trAfterThreadLikeInsert` AFTER INSERT ON `user_thread_like` FOR EACH ROW BEGIN
     DECLARE likes INT DEFAULT 0;

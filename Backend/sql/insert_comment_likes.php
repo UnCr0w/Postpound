@@ -14,7 +14,7 @@ if (isset($_POST['user_id']) && isset($_POST['comment_id'])) {
     $user_id = (int) $_POST['user_id'];
     $comment_id = (int) $_POST['comment_id'];
 
-    $sql = "DELETE FROM user_comment_like where user_id = ? and comment_id = ?;";
+    $sql = "INSERT INTO user_comment_like (user_id, comment_id) values (?,  ?);";
     $stmt = $c->prepare($sql);
     $stmt->bind_param("ii", $user_id, $comment_id);
     $stmt->execute();
@@ -27,4 +27,8 @@ if (isset($_POST['user_id']) && isset($_POST['comment_id'])) {
     $info = array("result" => "ERROR", "message" => "id is required");
     echo json_encode($info);
 }
+
+$stmt->close();
+$c>close();
+
 ?>
