@@ -13,11 +13,14 @@ import com.android.volley.toolbox.Volley
 import com.nomoreproblem.postpound.databinding.FragmentCreatePostBinding
 import com.squareup.picasso.Picasso
 import org.json.JSONObject
+import android.content.Context
+import android.view.inputmethod.InputMethodManager
 
 class CreatePostFragment : Fragment() {
 
     private lateinit var binding: FragmentCreatePostBinding
     private var account: ClassUsers? = null
+    var onPostCreated: (() -> Unit)? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         account = arguments?.let {
@@ -56,6 +59,11 @@ class CreatePostFragment : Fragment() {
         }
     }
 
+    private fun hideKeyboard() {
+        val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        imm.hideSoftInputFromWindow(binding.root.windowToken, 0)
+    }
+
     private fun submitPost() {
         val currentUser = MainActivity.account
         if (currentUser == null) {
@@ -83,9 +91,9 @@ class CreatePostFragment : Fragment() {
                     val json = JSONObject(response)
                     if (json.getString("result").lowercase() == "success") {
                         Toast.makeText(requireContext(), "Post published!", Toast.LENGTH_SHORT).show()
-                        binding.edittxtImageUrl.text?.clear()
-                        binding.edittxtCaption.text?.clear()
-                        binding.imgPostPreview.setImageResource(android.R.drawable.ic_menu_gallery)
+                        hideKeyboard()
+                        onPostCreated?.invoke()
+                        parentFragmentManager.popBackStack()
                     } else {
                         val msg = json.optString("message", "Failed to post")
                         Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()

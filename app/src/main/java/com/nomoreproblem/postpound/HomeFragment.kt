@@ -52,7 +52,9 @@ class HomeFragment : Fragment() {
         fetchUserLike()
 
         binding.fabNewPost.setOnClickListener {
+
             var createPostFragment = CreatePostFragment.newInstance()
+
             requireActivity().supportFragmentManager.beginTransaction().apply {
                 replace(R.id.fragmentContainer, createPostFragment)
                 addToBackStack(null)
@@ -64,7 +66,7 @@ class HomeFragment : Fragment() {
             samplePosts,
             sampleUsers,
             userLike
-            ) { user ->
+        ) { user ->
             onUserClick(user)
         }
         binding.rvReels.layoutManager = LinearLayoutManager(activity)
@@ -190,7 +192,7 @@ class HomeFragment : Fragment() {
                 "user_id" to account?.user_id.toString()
             )
         }
-    queue.add(stringRequest)
+        queue.add(stringRequest)
     }
 
     public fun onUserClick(user: ClassUsers?) {
